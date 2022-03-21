@@ -1,5 +1,3 @@
-
-
 # What is WP6 about?
 In WP6 the python module TF-COMB, which is still under development, is used. The **T**ranscription **F**actor **C**o-**O**ccurence using **M**arket **B**asket analysis can beused to find the transcription factor (TF) co-occurences based on the data of the WP1, WP2, WP3 and WP5.
 
