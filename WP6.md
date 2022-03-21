@@ -22,6 +22,7 @@ The orientation analysis deals with the way of binding of a TF-pair on the DNA. 
 ![orientationbindingways](https://user-images.githubusercontent.com/93196332/159242431-6917dc68-66eb-42e0-a8ec-18251d0325ea.png)
 
 ## Distance analysis
+In the distance analysis the binding distance between the TF of a TF-pair is considerd in more detail. 
 
 # What biological questions we are trying to answer?
 
