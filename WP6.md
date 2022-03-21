@@ -12,7 +12,13 @@ The used python module in WP6 is based on a market basket analysis. It is a stat
 ## General Workflow of TF-COMB
 The general workflow of TF-COMB is shown in the following figure. 
 ![Workflow_TFCOMB](https://user-images.githubusercontent.com/93196332/159234725-e37b0a1c-3acc-4271-ac26-7a293b7218ae.JPG)
+The first step is filling in the binding sites. Here we have different otions like data of ChIP-seq, motif sanning or footprinting as input data. In our task as WP6 we use can use the clustered output data of WP1 and WP2 of single cell ATAC-seq.... ??? as input, WP3's ... ??? output data or WP5 new found motifs as input data. Based on the input data a COMB object is created with whom the market basket analysis is performed and the TF rules are found. After that there are in the last step multiple ways to present the data for example in a network plot, a heatmap or ascatter plot. In addition to that there are also possibilities for further analysis like a differential analysis, an orientation analysis or a distance analysis which have been used in WP6.
+## Differenatial analysis
 
+
+## Orientation analysis
+
+## Distance analysis
 
 # What biological questions we are trying to answer?
 
