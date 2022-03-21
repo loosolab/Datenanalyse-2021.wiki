@@ -32,7 +32,7 @@ In the distance analysis the binding distance between the TF of a TF-pair is con
 We are looking at 4 different situations. First we are looking at two cluster of the same celltype in a tissue. and our assumption would be, that if there is a difference it would be rather low. As second we want to look at two clusters from different celltypes in a tissue. And there we would assume, if we find a difference it could be bigger than in the first investigation. The next one would be a look at two clusters from the same celltype in different tissues, where the difference could be bigger than with the same celltpye in one tissue. And as last we would look at different celltypes in different tissues, where the difference could be the most.
 ## 3. Are the TF co-occurences from the output of WP1, WP2 and WP3 comparable or different?
 ## 4. Are there TF co-occurences with the newly discovered motifs of WP5?
-## 5. Are the top 50 of the binding orientation of TF-pairs have a preferred binding distacne in a celltype?
+## 5. Are the top 50 TF-pairs of the binding orientation have a preferred binding distacne in a celltype?
 So the question is about the correlation between the binding distance and the orientation of the TF pairs. By looking at the top 50 TF of each way of binding we want to check if those TF-pairs have a preferred way of binding depending on the way of orientation. 
 
 
