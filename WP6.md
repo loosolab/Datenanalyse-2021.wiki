@@ -13,10 +13,13 @@ The used python module in WP6 is based on a market basket analysis. It is a stat
 The general workflow of TF-COMB is shown in the following figure. 
 ![Workflow_TFCOMB](https://user-images.githubusercontent.com/93196332/159234725-e37b0a1c-3acc-4271-ac26-7a293b7218ae.JPG)
 The first step is filling in the binding sites. Here we have different otions like data of ChIP-seq, motif sanning or footprinting as input data. In our task as WP6 we use can use the clustered output data of WP1 and WP2 of single cell ATAC-seq.... ??? as input, WP3's ... ??? output data or WP5 new found motifs as input data. Based on the input data a COMB object is created with whom the market basket analysis is performed and the TF rules are found. After that there are in the last step multiple ways to present the data for example in a network plot, a heatmap or ascatter plot. In addition to that there are also possibilities for further analysis like a differential analysis, an orientation analysis or a distance analysis which have been used in WP6.
-## Differenatial analysis
 
+## Differential analysis
+By doing a differential analysis we compare an object 1 versus an object 2 and create an new object (1 vs. 2). This allows a better comparison of TF co-occurences between different clusters. This enables for example the identification of TF co-occurences which are appearing only in a specific cluster/ celltype.
 
 ## Orientation analysis
+The orientation analysis deals with the way of binding of a TF-pair on the DNA. As is is shown in the figure, there are 4 different ways of binding for a TF-pair. The first two ways describe the ways of binding of a TF pair on the same strand, so wether TF1 or TF2 in a TF-pair is binding first or second. The last two describe the binding of a TF-pair on different stands as convergent of divergent.
+![orientationbindingways](https://user-images.githubusercontent.com/93196332/159242431-6917dc68-66eb-42e0-a8ec-18251d0325ea.png)
 
 ## Distance analysis
 
