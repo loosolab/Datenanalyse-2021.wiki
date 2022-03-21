@@ -1,8 +1,20 @@
+
+
 # What is WP6 about?
-In WP6 the python module TF-COMB, which is still under development, is used. The **T**ranscription **F**actor **C**o-**O**ccurence using **M**arket **B**asket analysis can beused to find the transcription factor (TF) co-occurences based on the data of the WP1, WP2, WP3 and WP5. 
+In WP6 the python module TF-COMB, which is still under development, is used. The **T**ranscription **F**actor **C**o-**O**ccurence using **M**arket **B**asket analysis can beused to find the transcription factor (TF) co-occurences based on the data of the WP1, WP2, WP3 and WP5.
 
 ## What are transcription factor co-occurences? 
-Transcription factor co-occurences are based on the thought that transcription factors rather act together than alone to obtain the needed complextity in gene regulation.  
+Transcription factor co-occurences are based on the thought that transcription factors rather act together than alone to obtain the needed complextity in gene regulation.
+
+## What is the market basket analysis?
+The used python module in WP6 is based on a market basket analysis. It is a statistical analysis methods commonly used for customer profiling. In that case you have different items like mild and bread and based on the customer transactions statements of the commonly co-occurung items can made which are also called rules in the the TF-COMB application. The market basket analysis method is used in TF-COMB for the co-occurences of transcription factors within a default window of 100 bp on the DNA.
+
+![MarketBasketAnalysis_picture](https://user-images.githubusercontent.com/93196332/159233217-782dda91-605a-41eb-bda3-055d4ae06bca.JPG)
+
+## General Workflow of TF-COMB
+The general workflow of TF-COMB is shown in the following figure. 
+![Workflow_TFCOMB](https://user-images.githubusercontent.com/93196332/159234725-e37b0a1c-3acc-4271-ac26-7a293b7218ae.JPG)
+
 
 # What biological questions we are trying to answer?
 
