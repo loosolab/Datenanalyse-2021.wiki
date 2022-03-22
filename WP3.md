@@ -1,7 +1,7 @@
 About Work Package 3
 ====================
 
-WP3 is analysing cluster- and cell-type-specific transcription factor activity. This is done by pre processing ATACSeq data provided by WP2, running some tools provided by [TOBIAS](https://github.com/loosolab/TOBIAS) and analyzing the TOBIAS output to compare the transcription factor profile of different tissues and cell types.
+WP3 is analyzing cluster- and cell-type-specific transcription factor activity. This is done by pre processing ATACSeq data provided by WP2, running some tools provided by [TOBIAS](https://github.com/loosolab/TOBIAS) and analyzing the TOBIAS output to compare the transcription factor profile of different tissues and cell types.
  
 The analysis pursues the following goals:
 1. To learn how the transcription factor profile looks like in comparison between clusters
