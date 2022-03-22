@@ -1,8 +1,11 @@
-Work package 3 scripts
-======================
+About Work package 3
+====================
 
 Workflow Overview
 -----------------
+
+WP3 scripts
+======================
 
 Pre processing
 --------------
