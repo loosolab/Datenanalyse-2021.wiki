@@ -26,6 +26,10 @@ The results can be displayed in a heatmap or as a table with the TF-pair for eac
 ## Distance analysis
 In the distance analysis the binding distance between the TF of a TF-pair is considerd in more detail in which the results of the previously perfomred market basket analysis can be used. The results can be displayed in a figure with the counts over die binding distance for a specific TF-pair or as a table with the TF-pair and the information about the binding distance.
 
+# Workflow WP6
+The general workflow of WP6´s in comparison to the other workpackages.
+![workflow_wp6](https://user-images.githubusercontent.com/24395860/159979311-ebcb7851-5b82-42b0-b40b-1a63a6f820ac.svg)
+
 # What biological questions we are trying to answer? 
 ## 1. Are there TF co-occurences which only appear in one cluster/ celltype of a tissue?
 ## 2. Are there differnces  in the binding distance between TF1 and TF2 of the same TF-pair?
