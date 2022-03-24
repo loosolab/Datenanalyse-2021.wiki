@@ -12,6 +12,7 @@ For the analysis, transcription factors are clustered into families with similar
 
 Workflow Overview
 -----------------
+![workflow_wp3](https://user-images.githubusercontent.com/81377794/159945573-b061a69e-37f1-4585-b0f7-fea15c509207.png)
 
 
 WP3 scripts
