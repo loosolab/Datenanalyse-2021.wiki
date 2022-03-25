@@ -46,6 +46,25 @@ The general workflow of WP6´s in comparison to the other workpackages.
 With this biological question we investigate if a same TF-pair can have different binding distances in two different clusters.
 For this we are looking at four different situations. First we are looking at **two cluster of the same celltype in a tissue**. Our assumption would be that if there is a difference in the binding distance it would be rather low since the two clusters are of the same celltype. As second we want to look at **two clusters from different celltypes in a tissue**. And there we would assume, if we find a difference it could be bigger than in the first investigation since the celltypes differ. The next one would be a look at **two clusters from the same celltype in different tissues**, where the difference could be bigger than with the same celltpye in one tissue. And as last we would look at ** two different celltypes in different tissues**, where the difference could be the most. Having those four different situations we can make an evalutation it there are differnences in the binding distance between the same TF-pairs and if the vary depending on the similarity of the two compared clusters.
 ### Exemplary results
+a)  
+![distancedistribution_esophagus mucosa cluster1 fibroblasts vs  esophagus mucosa cluster7 fibroblasts](https://user-images.githubusercontent.com/93196332/160156340-0969c052-0a3e-4ff9-9cf5-e81f72ec7069.JPG)
+![distanceplot_esophagus mucosa cluster1 fibroblasts vs  esophagus mucosa cluster7 fibroblasts](https://user-images.githubusercontent.com/93196332/160156338-8c4e66aa-e5e0-4159-b024-d099ff6995ad.JPG)
+
+b)  
+![distancedistribution_esophagus mucosa cluster1 fibroblasts vs  esophagus mucosa cluster9 adipocyte progenitor cells](https://user-images.githubusercontent.com/93196332/160156336-6d3e1e3f-fc20-452b-98a7-f4c3da60a698.JPG)
+![distanceplot_esophagus mucosa cluster1 fibroblasts vs  esophagus mucosa cluster9 adipocyte progenitor cells](https://user-images.githubusercontent.com/93196332/160156335-8edc848b-18b3-4145-b57d-b388e8d88c40.JPG)
+
+c)  
+![distancedistribution_esophagus mucosa cluster1 fibroblasts vs  colon cluster7 fibroblasts](https://user-images.githubusercontent.com/93196332/160156333-a00a9c5d-2939-410a-ba8f-9485fdf31462.JPG)
+![distanceplot_esophagus mucosa cluster1 fibroblasts vs  colon cluster7 fibroblasts](https://user-images.githubusercontent.com/93196332/160156329-ff03352d-a9bb-4aa9-8f07-c765b1e24254.JPG)
+
+d)  
+![distancedistribution_esophagus mucosa cluster1 fibroblasts vs   colon cluster3 enterocytes](https://user-images.githubusercontent.com/93196332/160156327-4930062f-971e-4bc4-a43c-1faef789c07c.JPG)
+![distanceplot_esophagus mucosa cluster1 fibroblasts vs   colon cluster3 enterocytes](https://user-images.githubusercontent.com/93196332/160156323-b5b0e2c9-ed63-4925-90e1-73d95edd0436.JPG)
+
+
+
+
 
 ## 3. Are the TF co-occurrences from the output of WP1, WP2 and WP3 comparable or different?
 ## 4. Are there TF co-occurrences with the newly discovered motifs of WP5?
