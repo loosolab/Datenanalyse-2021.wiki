@@ -11,30 +11,33 @@ The used python module in WP6 is based on a market basket analysis. It is a stat
 
 ## General Workflow of TF-COMB
 The general workflow of TF-COMB is shown in the following figure. 
-![Workflow_TFCOMB](https://user-images.githubusercontent.com/93196332/159234725-e37b0a1c-3acc-4271-ac26-7a293b7218ae.JPG)
 
-The first step is filling in the binding sites. Here we have different otions like data of ChIP-seq, motif sanning or footprinting as input data. In our task as WP6 we use can use the clustered output data of WP1 and WP2 of single cell ATAC-seq.... ??? as input, WP3's ... ??? output data or WP5 new found motifs as input data. Based on the input data a COMB object is created with whom the market basket analysis is performed and the TF rules are found. After that there are in the last step multiple ways to present the data for example in a network plot, a heatmap or ascatter plot. In addition to that there are also possibilities for further analysis like a differential analysis, an orientation analysis or a distance analysis which have been used in WP6.
+![Workflow_TFCOMB](https://user-images.githubusercontent.com/93196332/159234725-e37b0a1c-3acc-4271-ac26-7a293b7218ae.JPG)
+The first step is filling in the binding sites of the transription factors. There are different possibilites like data of ChIP-seq, motif scanning or footprinting as input data. In our task as WP6 we can use the clustered output data of WP1 and WP2 of single cell ATAC-seq.... ??? as input, WP3's ... ??? output data or WP5 new found motifs as input data. Based on the input data a COMB object is created with whom the market basket analysis is performed and the TF rules are found. After that there are in the last step multiple ways to present the data for example in a network plot, a heatmap or a scatter plot. In addition to that there are also possibilities for further analysis like a differential analysis, an orientation analysis or a distance analysis which have been used in WP6.
+
 
 ## Differential analysis
-By doing a differential analysis we compare an object 1 versus an object 2 and create an new object (1 vs. 2). This allows a better comparison of TF co-occurences between different clusters. This enables for example the identification of TF co-occurences which are appearing only in a specific cluster/ celltype.
+By doing a differential analysis we compare an object 1 versus an object 2 and create an new object (1 vs. 2). This allows a better comparison of TF co-occurrences between different clusters. It also enables the identification of TF co-occurrences which are appearing only in a specific cluster/ celltype.
 
 ## Orientation analysis
-The orientation analysis deals with the way of binding of a TF-pair on the DNA. As is is shown in the figure, there are 4 different ways of binding for a TF-pair. The first two ways describe the ways of binding of a TF pair on the same strand, so wether TF1 or TF2 in a TF-pair is binding first or second. The last two describe the binding of a TF-pair on different stands as convergent of divergent.
+The orientation analysis deals with the way of binding of a TF-pair on the DNA. As it is shown in the figure, there are four  different ways of binding for a TF-pair. The first two ways describe the ways of binding of a TF-pair on the same strand, so wether TF1 or TF2 is binding first or second. The last two ways describe the binding of a TF-pair on different stands as convergent or divergent.
 ![orientationbindingways](https://user-images.githubusercontent.com/93196332/159242431-6917dc68-66eb-42e0-a8ec-18251d0325ea.png)
 
 The results can be displayed in a heatmap or as a table with the TF-pair for each way of binding.
 
 ## Distance analysis
-In the distance analysis the binding distance between the TF of a TF-pair is considerd in more detail in which the results of the previously perfomred market basket analysis can be used. The results can be displayed in a figure with the counts over die binding distance for a specific TF-pair or as a table with the TF-pair and the information about the binding distance.
+In the distance analysis the binding distance between the TFs of a TF-pair is examined in more detail. For this analysis the results of a previously performed market basket analysis can be used. The results can be displayed in a figure with the counts over die binding distance for a specific TF-pair or as a table with the TF-pair and the information about the binding distance.
 
 # Workflow WP6
 The general workflow of WP6´s in comparison to the other workpackages.
 ![workflow_wp6](https://user-images.githubusercontent.com/24395860/159979311-ebcb7851-5b82-42b0-b40b-1a63a6f820ac.svg)
 
-# What biological questions we are trying to answer? 
-## 1. Are there TF co-occurences which only appear in one cluster/ celltype of a tissue?
-## 2. Are there differnces  in the binding distance between TF1 and TF2 of the same TF-pair?
-We are looking at 4 different situations. First we are looking at two cluster of the same celltype in a tissue. and our assumption would be, that if there is a difference it would be rather low. As second we want to look at two clusters from different celltypes in a tissue. And there we would assume, if we find a difference it could be bigger than in the first investigation. The next one would be a look at two clusters from the same celltype in different tissues, where the difference could be bigger than with the same celltpye in one tissue. And as last we would look at different celltypes in different tissues, where the difference could be the most.
+# What biological questions can be investigated with the notebooks of WP6? 
+## 1. Are there TF co-occurrences which only appear in one cluster/ celltype of a tissue?
+## 2. Are there differences in the binding distance between TF1 and TF2 of the same TF-pair?
+With this biological question we investigate if a same TF-pair can have different binding distances in two different clusters.
+For this we are looking at four different situations. First we are looking at **two cluster of the same celltype in a tissue**. Our assumption would be that if there is a difference in the binding distance it would be rather low since the two clusters are of the same celltype. As second we want to look at **two clusters from different celltypes in a tissue**. And there we would assume, if we find a difference it could be bigger than in the first investigation since the celltypes differ. The next one would be a look at **two clusters from the same celltype in different tissues**, where the difference could be bigger than with the same celltpye in one tissue. And as last we would look at different celltypes in different tissues, where the difference could be the most. Having those four different situations we can make an evalutation it there are differnences in the binding distance between the same TF-pairs and if the vary depending on the similarity of the two compared clusters.
+
 ## 3. Are the TF co-occurences from the output of WP1, WP2 and WP3 comparable or different?
 ## 4. Are there TF co-occurences with the newly discovered motifs of WP5?
 ## 5. Are the top 50 TF-pairs of the binding orientation have a preferred binding distacne in a celltype?
