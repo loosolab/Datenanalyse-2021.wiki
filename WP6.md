@@ -1,17 +1,18 @@
 # What is WP6 about?
-Workpackage 6 (WP6) uses the python package TF-COMB (**T**ranscription **F**actor **C**o-**O**ccurence using **M**arket **B**asket analysis)    to find transcription factor (TF) co-occurences in the data, that is provided by WP1, WP2, WP3 and WP5. Tf-comb is still under develeopment, so the dev-branch of tfcomb was used.
+Workpackage 6 (WP6) uses the python package TF-COMB (**T**ranscription **F**actor **C**o-**O**ccurence using **M**arket **B**asket analysis)    to find transcription factor (TF) co-occurrences in the data, that is provided by WP1, WP2, WP3 and WP5. TF-COMB is still under development, so the dev-branch of tfcomb was used.
 
-## What are transcription factor co-occurences? 
-Transcription factor co-occurences are based on the thought that transcription factors rather act together than alone to obtain the needed complextity in gene regulation.
+## What are transcription factor co-occurrences? 
+Transcription factor co-occurrences are based on the thought that transcription factors rather act together than alone to obtain the needed complextity in gene regulation.
 
 ## What is the market basket analysis?
-The used python module in WP6 is based on a market basket analysis. It is a statistical analysis methods commonly used for customer profiling. In that case you have different items like mild and bread and based on the customer transactions statements of the commonly co-occurung items can made which are also called rules in the the TF-COMB application. The market basket analysis method is used in TF-COMB for the co-occurences of transcription factors within a default window of 100 bp on the DNA.
+The used python module in WP6 is based on a market basket analysis. It is a statistical analysis method commonly used for customer profiling. In that case you have for example different shopping items like milk and bread. Based on the customer transaction statements the commonly co-occurring items can be discribed, which are also called rules in the the TF-COMB application. The market basket analysis method is used in TF-COMB for the co-occurrences of transcription factors within a default window of 100 bp on the DNA.
 
 ![MarketBasketAnalysis_picture](https://user-images.githubusercontent.com/93196332/159233217-782dda91-605a-41eb-bda3-055d4ae06bca.JPG)
 
 ## General Workflow of TF-COMB
 The general workflow of TF-COMB is shown in the following figure. 
 ![Workflow_TFCOMB](https://user-images.githubusercontent.com/93196332/159234725-e37b0a1c-3acc-4271-ac26-7a293b7218ae.JPG)
+
 The first step is filling in the binding sites. Here we have different otions like data of ChIP-seq, motif sanning or footprinting as input data. In our task as WP6 we use can use the clustered output data of WP1 and WP2 of single cell ATAC-seq.... ??? as input, WP3's ... ??? output data or WP5 new found motifs as input data. Based on the input data a COMB object is created with whom the market basket analysis is performed and the TF rules are found. After that there are in the last step multiple ways to present the data for example in a network plot, a heatmap or ascatter plot. In addition to that there are also possibilities for further analysis like a differential analysis, an orientation analysis or a distance analysis which have been used in WP6.
 
 ## Differential analysis
