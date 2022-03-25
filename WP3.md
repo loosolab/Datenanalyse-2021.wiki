@@ -35,54 +35,80 @@ Post TOBIAS snakemake pipeline
 ------------------------------
 
 ### TF_families.py ### 
-Clusters transcription factors into families based on motif similarity.
+>Clusters transcription factors into families based on motif similarity.
 
-**Required arguments**: 
+>**Required arguments**: 
 
-*[Distance file]* (for our analysis: bindetect_distances.txt of the tissue in question)
+>*[Distance file]* (for our analysis: bindetect_distances.txt of the tissue in question)
 
-**Output**: 
+>**Output**: 
 
-*TF_families.tsv* (a tsv that contains a first column made out of cluster names and a second column containing all transcription factors in this cluster)
+>*TF_families.tsv* (a tsv that contains a first column made out of cluster names and a second column containing all transcription factors in this cluster)
 
 
 ### CompareClusterScore ###
-Extract the score columns out of a bindetect_results.txt file and merges them together in a single CLARION file. Can also merge multiple bindetect_results.txt files at once. 
-The data is normalized and z scores are calculated. 
+>Extract the score columns out of a bindetect_results.txt file and merges them together in a single CLARION file. Can also merge multiple bindetect_results.txt files at once. 
+>The data is normalized and z scores are calculated. 
 
-**Required arguments**:
+>**Required arguments**:
 
- *bindetect_results.txt* (output of TOBIAS BINDetect, any amount of input files are allowed)
+>*bindetect_results.txt* (output of TOBIAS BINDetect, any amount of input files are allowed)
 
-**Optional Arguments**: 
-> **-n** : used to switch off normalization. Use "None" to turn it off.
+>**Optional Arguments**: 
+>> **-n** : used to switch off normalization. Use "None" to turn it off.
 
-> **-z** : used to switch off z score calculation
+>> **-z** : used to switch off z score calculation
 
-> **-o** : used to give the output file a custom name. Default is "ClusterComparison"
+>> **-o** : used to give the output file a custom name. Default is "ClusterComparison"
 
-> **-f** : used to provide the script with a TF_families.tsv file to group the score of similar transcription factors togther (take the mean score of all the TFs in the cluster)
+>> **-f** : used to provide the script with a TF_families.tsv file to group the score of similar transcription factors togther (take the mean score of all the TFs in the cluster)
 
-> **-s** : used to turn on short names. Does not work when using a family file
+>> **-s** : used to turn on short names. Does not work when using a family file
 
-**Output**: 
+>**Output**: 
 
-*ClusterComparison.clarion* (file containing the scores of each cluster and transcription factor separated in columns. Usable with WIlsOn)
+>*ClusterComparison.clarion* (file containing the scores of each cluster and transcription factor separated in columns. Usable with WIlsOn)
 
-*ClusterComaprison.tsv* (used to generate the clarion file and can be used if the clarion header is not wanted)
+>*ClusterComaprison.tsv* (used to generate the clarion file and can be used if the clarion header is not wanted)
 
 ### DefiningTF.py ###
-This script extracts the top transcription factors of each cluster by z score and down in a column. This can be used to identify the transcription factors that have a remarkably high footprinting score in a cluster in comparison to their scores in other clusters.
 
-**Required arguments**: 
+>This script extracts the top transcription factors of each cluster by z score and down in a column. This can be used to identify the transcription factors that have a remarkably high footprinting score in a cluster in comparison to their scores in other clusters.
 
-*CluserComparison.clarion* (file provided by CompareClusterScore.py)
+>**Required arguments**: 
 
-**Optionals arguments**:
->**-q**: Sets the quantile used to extract the top transcription facors. Default is .95, meaning the top 5% transcription factors by z score are extracted.
+>*CluserComparison.clarion* (file provided by CompareClusterScore.py)
 
->**-o**: used to give the output file a custom name. 
+>**Optionals arguments**:
+>>**-q**: Sets the quantile used to extract the top transcription facors. Default is .95, meaning the top 5% transcription factors by z score are extracted.
 
-**Output**: 
+>>**-o**: used to give the output file a custom name. 
 
-*importantTFsPerCluster.tsv* (file containing columns with the clusters in the heads and the defining transcription factors in tail of the columns)
+>**Output**: 
+
+>*importantTFsPerCluster.tsv* (file containing columns with the clusters in the heads and the defining transcription factors in tail of the columns)
+
+### Profile Similarity ###
+
+>Script to generate a bubble plot that shows the defining transcrption factor profile for each cluster and how these profile overlap or differ.
+Transcription factor playing an important role in multiple clusters are highlighted.
+ 
+>**Required arguments**: *importantTFsPerCluster.tsv* (the data for x axis, y axis and bubble colors)
+
+>**Optional arguments**: 
+
+>>**-f**: *TF_families.tsv* (used to adjust bubble size proportional to TF family size)
+
+>>**-t**: used to give the plot a custom title. Default: "Bubble Plot of the Defining Transcription Factors per Cluster"
+
+>>**-o**: used to give the output files custom names. Default: "similarity.tsv" and "SimilarityBubblePlot.png"
+
+### oneTissueAnalysis.sh ###
+
+>Utility script to execute all of the scripts mentioned before in their default setting in one command. The output is organized and renamed according to the users preferences as well. Only suitable to do the analysis on a single tissue with transcription factors grouped into families.
+
+>The script needs to be executed in the tissue directory created by the snakemake pipeline, where it can see the *output* directory. It will create a new directory "Analysis" to store the output of the command. 
+
+>`bash PATH/TO/FILE/oneTissueAnalysis.sh [NAME]`
+
+>The [NAME] argument is optional, but highly recommended to avoid confusion and conflicts when conducting a comparative analysis between tissues. 
