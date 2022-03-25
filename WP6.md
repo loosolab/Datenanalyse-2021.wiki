@@ -52,8 +52,21 @@ For this we are looking at four different situations. First we are looking at **
 ## 3. Are the TF co-occurrences from the output of WP1, WP2 and WP3 comparable or different?
 ## 4. Are there TF co-occurrences with the newly discovered motifs of WP5?
 ## 5. Are the top 50 TF-pairs of the binding orientation have a preferred binding distance in a celltype?
-So the question is about the correlation between the binding distance and the orientation of the TF-pair in a chosen cluster. By looking at the top 50 TF-pairs of each way of binding we want to check if those TF-pairs have a preferred range of binding distance depending on the way of orientation. The results are visualized in an plot. 
+So the question is about the correlation between the binding distance and the orientation of the TF-pair in a chosen cluster. By looking at the top 50 TF-pairs of each way of binding we want to check if those TF-pairs have a preferred range of binding distance depending on the way of orientation. The results are visualized in an plot.
+
+A preferred binding distance can be assumed if especially many grey/blue points occur more frequently at a certain range of a distance than in the other distances. These findings can be compared over the four different binding orientations and can be compared among each other. In addition to that the plots can be compared to other clusters and examined for similarities.
+
 ### Exemplary results
+In the first combiplot the cluster 10 of esophagus muscularis mucosa which was annotated as Stromal cells was used.
+
+Exemplary data with **"WP2 - A8CPH_esophagus_muscularis_mucosa_c10" (Stromal cells)**
+![top50combiplotorientationdistanceheatmap_esophagusmucosa_C10Stromalcells](https://user-images.githubusercontent.com/93196332/160107269-22c0b897-8691-4ffa-b3ec-7b3ddde959d3.JPG)
+
+In the second combiplot the cluster 3 of colon transverse which was annotated as Enterocytes was used.
+Exemplary data with **"WP2 - ACCQ1_colon_transverse_c3" (Enterocytes)**
+![top50combiplotorientationdistanceheatmap_colontransvers_C3Enterocytes](https://user-images.githubusercontent.com/93196332/160105751-cdc7a755-c2c2-4c06-8c7d-e2cdb9ee799e.JPG)
+
+
 
 
 
