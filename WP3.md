@@ -45,6 +45,7 @@ Post TOBIAS snakemake pipeline
 
 >*TF_families.tsv* (a tsv that contains a first column made out of cluster names and a second column containing all transcription factors in this cluster)
 
+>![TF_families](https://user-images.githubusercontent.com/81377794/160147467-769ef8ff-87f8-4663-a9ec-7aadcbf9e3e0.png)
 
 ### CompareClusterScore ###
 >Extract the score columns out of a bindetect_results.txt file and merges them together in a single CLARION file. Can also merge multiple bindetect_results.txt files at once. 
@@ -71,6 +72,15 @@ Post TOBIAS snakemake pipeline
 
 >*ClusterComaprison.tsv* (used to generate the clarion file and can be used if the clarion header is not wanted)
 
+>![CC](https://user-images.githubusercontent.com/81377794/160147735-67d0ad0f-fd57-4b7f-80d6-b2ba8422b6dd.png)
+
+### WIlsON ###
+
+>WIlsON is an interactive workbench for analysis visualization of mulzi-omics data. We use it to create a heatmap that shows the z score discrepancies between clusters and visualize the transcription factor profile of them. 
+>After setting up WIlsON, for example with the help of a [docker container](https://hub.docker.com/r/loosolab/wilson/), you can access it through your browser via localhost. There, you can select or upload your data, select the columns you want to compare and generate the heatmap with your desired properties. The plot can also be downloaded as a png.
+
+***IMGAES TODO***
+
 ### DefiningTF.py ###
 
 >This script extracts the top transcription factors of each cluster by z score and down in a column. This can be used to identify the transcription factors that have a remarkably high footprinting score in a cluster in comparison to their scores in other clusters.
@@ -88,6 +98,8 @@ Post TOBIAS snakemake pipeline
 
 >*importantTFsPerCluster.tsv* (file containing columns with the clusters in the heads and the defining transcription factors in tail of the columns)
 
+>![DTF](https://user-images.githubusercontent.com/81377794/160147957-0c60ce13-5b88-4e10-b89d-0d7bfdf959eb.png)
+
 ### Profile Similarity ###
 
 >Script to generate a bubble plot that shows the defining transcrption factor profile for each cluster and how these profile overlap or differ.
@@ -102,6 +114,8 @@ Transcription factor playing an important role in multiple clusters are highligh
 >>**-t**: used to give the plot a custom title. Default: "Bubble Plot of the Defining Transcription Factors per Cluster"
 
 >>**-o**: used to give the output files custom names. Default: "similarity.tsv" and "SimilarityBubblePlot.png"
+
+>![S](https://user-images.githubusercontent.com/81377794/160148272-8b0953be-d384-456b-96a4-27051cda2057.png)
 
 ### oneTissueAnalysis.sh ###
 
