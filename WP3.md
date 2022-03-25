@@ -134,6 +134,9 @@ Transcription factor playing an important role in multiple clusters are highligh
 
 >![S](https://user-images.githubusercontent.com/81377794/160148272-8b0953be-d384-456b-96a4-27051cda2057.png)
 
+>![liver](https://user-images.githubusercontent.com/81377794/160215563-406dcbf1-6f68-4729-98f9-dac3bda0a82e.png)
+
+
 ### oneTissueAnalysis.sh ###
 
 >Utility script to execute all of the scripts mentioned in this section in their default setting in one command. The output is organized and renamed according to the users preferences as well. Only suitable to do the analysis on a single tissue with transcription factors grouped into families.
