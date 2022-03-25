@@ -105,7 +105,7 @@ Transcription factor playing an important role in multiple clusters are highligh
 
 ### oneTissueAnalysis.sh ###
 
->Utility script to execute all of the scripts mentioned before in their default setting in one command. The output is organized and renamed according to the users preferences as well. Only suitable to do the analysis on a single tissue with transcription factors grouped into families.
+>Utility script to execute all of the scripts mentioned in this section in their default setting in one command. The output is organized and renamed according to the users preferences as well. Only suitable to do the analysis on a single tissue with transcription factors grouped into families.
 
 >The script needs to be executed in the tissue directory created by the snakemake pipeline, where it can see the *output* directory. It will create a new directory "Analysis" to store the output of the command. 
 
