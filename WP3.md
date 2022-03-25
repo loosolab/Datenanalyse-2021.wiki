@@ -35,5 +35,54 @@ Post TOBIAS snakemake pipeline
 ------------------------------
 
 ### TF_families.py ### 
+Clusters transcription factors into families based on motif similarity.
 
-Required arguments: [Distance file] (for our analysis: bindetect_distances.txt of the tissue in question)
+**Required arguments**: 
+
+*[Distance file]* (for our analysis: bindetect_distances.txt of the tissue in question)
+
+**Output**: 
+
+*TF_families.tsv* (a tsv that contains a first column made out of cluster names and a second column containing all transcription factors in this cluster)
+
+
+### CompareClusterScore ###
+Extract the score columns out of a bindetect_results.txt file and merges them together in a single CLARION file. Can also merge multiple bindetect_results.txt files at once. 
+The data is normalized and z scores are calculated. 
+
+**Required arguments**:
+
+ *bindetect_results.txt* (output of TOBIAS BINDetect, any amount of input files are allowed)
+
+**Optional Arguments**: 
+> **-n** : used to switch off normalization. Use "None" to turn it off.
+
+> **-z** : used to switch off z score calculation
+
+> **-o** : used to give the output file a custom name. Default is "ClusterComparison"
+
+> **-f** : used to provide the script with a TF_families.tsv file to group the score of similar transcription factors togther (take the mean score of all the TFs in the cluster)
+
+> **-s** : used to turn on short names. Does not work when using a family file
+
+**Output**: 
+
+*ClusterComparison.clarion* (file containing the scores of each cluster and transcription factor separated in columns. Usable with WIlsOn)
+
+*ClusterComaprison.tsv* (used to generate the clarion file and can be used if the clarion header is not wanted)
+
+### DefiningTF.py ###
+This script extracts the top transcription factors of each cluster by z score and down in a column. This can be used to identify the transcription factors that have a remarkably high footprinting score in a cluster in comparison to their scores in other clusters.
+
+**Required arguments**: 
+
+*CluserComparison.clarion* (file provided by CompareClusterScore.py)
+
+**Optionals arguments**:
+>**-q**: Sets the quantile used to extract the top transcription facors. Default is .95, meaning the top 5% transcription factors by z score are extracted.
+
+>**-o**: used to give the output file a custom name. 
+
+**Output**: 
+
+*importantTFsPerCluster.tsv* (file containing columns with the clusters in the heads and the defining transcription factors in tail of the columns)
