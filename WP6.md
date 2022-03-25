@@ -15,7 +15,6 @@ The general workflow of TF-COMB is shown in the following figure.
 ![Workflow_TFCOMB](https://user-images.githubusercontent.com/93196332/159234725-e37b0a1c-3acc-4271-ac26-7a293b7218ae.JPG)
 The first step is filling in the binding sites of the transription factors. There are different possibilites like data of ChIP-seq, motif scanning or footprinting as input data. In our task as WP6 we can use the clustered output data of WP1 and WP2 of single cell ATAC-seq.... ??? as input, WP3's ... ??? output data or WP5 new found motifs as input data. Based on the input data a COMB object is created with whom the market basket analysis is performed and the TF rules are found. After that there are in the last step multiple ways to present the data for example in a network plot, a heatmap or a scatter plot. In addition to that there are also possibilities for further analysis like a differential analysis, an orientation analysis or a distance analysis which have been used in WP6.
 
-
 ## Differential analysis
 By doing a differential analysis we compare an object 1 versus an object 2 and create an new object (1 vs. 2). This allows a better comparison of TF co-occurrences between different clusters. It also enables the identification of TF co-occurrences which are appearing only in a specific cluster/ celltype.
 
@@ -25,8 +24,19 @@ The orientation analysis deals with the way of binding of a TF-pair on the DNA. 
 
 The results can be displayed in a heatmap or as a table with the TF-pair for each way of binding.
 
+Exemplary data with "WP2 - A8CPH_esophagus_muscularis_mucosa_c10" (Stromal cells)
+
+![orientationheatmap_esophagusmucosa_C10Stromalcells](https://user-images.githubusercontent.com/93196332/160102077-83a2ed67-8f0c-4a9b-857d-bf5665f9e6a6.JPG)
+![orientationtableTF1-TF2_esophagusmucosa_C10Stromalcells](https://user-images.githubusercontent.com/93196332/160102354-1f2615e0-03dc-4a8f-9c80-6e007595b3bc.JPG)
+
+
 ## Distance analysis
 In the distance analysis the binding distance between the TFs of a TF-pair is examined in more detail. For this analysis the results of a previously performed market basket analysis can be used. The results can be displayed in a figure with the counts over die binding distance for a specific TF-pair or as a table with the TF-pair and the information about the binding distance.
+
+Exemplary data with "WP2 - A8CPH_esophagus_muscularis_mucosa_c10" (Stromal cells)
+
+![distanceplot_esophagusmucosa_C10Stromalcells](https://user-images.githubusercontent.com/93196332/160103778-c262c4a1-fe38-4b46-9765-bf765e8c82b1.JPG)
+
 
 # Workflow WP6
 The general workflow of WP6´s in comparison to the other workpackages.
