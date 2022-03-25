@@ -1,1 +1,5 @@
 Welcome to the Datenanalyse-2021 wiki!
+
+This is a students project to investigate of the landscape of chromatin accessibility in human cells, compute transcription factor activity and derive transcription factor co-binding and regulatory circuits from it.
+
+On the right, you can see the different work packages with an overview over their workflows and how to use their tools. 
