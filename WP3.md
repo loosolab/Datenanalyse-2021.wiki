@@ -39,11 +39,11 @@ Post TOBIAS snakemake pipeline
 
 >**Required arguments**: 
 
->*[Distance file]* (for our analysis: bindetect_distances.txt of the tissue in question)
+>>*[Distance file]* (for our analysis: bindetect_distances.txt of the tissue in question)
 
 >**Output**: 
 
->*TF_families.tsv* (a tsv that contains a first column made out of cluster names and a second column containing all transcription factors in this cluster)
+>>*TF_families.tsv* (a tsv that contains a first column made out of cluster names and a second column containing all transcription factors in this cluster)
 
 >![TF_families](https://user-images.githubusercontent.com/81377794/160147467-769ef8ff-87f8-4663-a9ec-7aadcbf9e3e0.png)
 
@@ -53,7 +53,7 @@ Post TOBIAS snakemake pipeline
 
 >**Required arguments**:
 
->*bindetect_results.txt* (output of TOBIAS BINDetect, any amount of input files are allowed)
+>>*bindetect_results.txt* (output of TOBIAS BINDetect, any amount of input files are allowed)
 
 >**Optional Arguments**: 
 >> **-n** : used to switch off normalization. Use "None" to turn it off.
@@ -68,9 +68,9 @@ Post TOBIAS snakemake pipeline
 
 >**Output**: 
 
->*ClusterComparison.clarion* (file containing the scores of each cluster and transcription factor separated in columns. Usable with WIlsOn)
+>>*ClusterComparison.clarion* (file containing the scores of each cluster and transcription factor separated in columns. Usable with WIlsOn)
 
->*ClusterComaprison.tsv* (used to generate the clarion file and can be used if the clarion header is not wanted)
+>>*ClusterComaprison.tsv* (used to generate the clarion file and can be used if the clarion header is not wanted)
 
 >![CC](https://user-images.githubusercontent.com/81377794/160147735-67d0ad0f-fd57-4b7f-80d6-b2ba8422b6dd.png)
 
@@ -78,6 +78,12 @@ Post TOBIAS snakemake pipeline
 
 >WIlsON is an interactive workbench for analysis visualization of mulzi-omics data. We use it to create a heatmap that shows the z score discrepancies between clusters and visualize the transcription factor profile of them. 
 >After setting up WIlsON, for example with the help of a [docker container](https://hub.docker.com/r/loosolab/wilson/), you can access it through your browser via localhost. There, you can select or upload your data, select the columns you want to compare and generate the heatmap with your desired properties. The plot can also be downloaded as a png.
+
+>**Required input**:
+>> *ClusterComparison.clarion* (clarion file containing the scores of the transcription factors per cluster)
+
+>**Output**
+>> *Heatmap* 
 
 ***IMGAES TODO***
 
@@ -87,7 +93,7 @@ Post TOBIAS snakemake pipeline
 
 >**Required arguments**: 
 
->*CluserComparison.clarion* (file provided by CompareClusterScore.py)
+>>*CluserComparison.clarion* (file provided by CompareClusterScore.py)
 
 >**Optionals arguments**:
 >>**-q**: Sets the quantile used to extract the top transcription facors. Default is .95, meaning the top 5% transcription factors by z score are extracted.
@@ -96,7 +102,7 @@ Post TOBIAS snakemake pipeline
 
 >**Output**: 
 
->*importantTFsPerCluster.tsv* (file containing columns with the clusters in the heads and the defining transcription factors in tail of the columns)
+>>*importantTFsPerCluster.tsv* (file containing columns with the clusters in the heads and the defining transcription factors in tail of the columns)
 
 >![DTF](https://user-images.githubusercontent.com/81377794/160147957-0c60ce13-5b88-4e10-b89d-0d7bfdf959eb.png)
 
@@ -105,7 +111,9 @@ Post TOBIAS snakemake pipeline
 >Script to generate a bubble plot that shows the defining transcrption factor profile for each cluster and how these profile overlap or differ.
 Transcription factor playing an important role in multiple clusters are highlighted.
  
->**Required arguments**: *importantTFsPerCluster.tsv* (the data for x axis, y axis and bubble colors)
+>**Required arguments**: 
+
+>>*importantTFsPerCluster.tsv* (the data for x axis, y axis and bubble colors)
 
 >**Optional arguments**: 
 
@@ -114,6 +122,12 @@ Transcription factor playing an important role in multiple clusters are highligh
 >>**-t**: used to give the plot a custom title. Default: "Bubble Plot of the Defining Transcription Factors per Cluster"
 
 >>**-o**: used to give the output files custom names. Default: "similarity.tsv" and "SimilarityBubblePlot.png"
+
+>***Output***: 
+
+>>*similarity.tsv* (tsv with the first column containing the transcription factors and the second column containing the clusters that have them in their defining transcription factors
+
+>>*SimilarityBubblePlot.png* (file containing the image of the bubble plot)
 
 >![S](https://user-images.githubusercontent.com/81377794/160148272-8b0953be-d384-456b-96a4-27051cda2057.png)
 
