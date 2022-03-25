@@ -22,8 +22,7 @@ By doing a differential analysis we compare an object 1 versus an object 2 and c
 The orientation analysis deals with the way of binding of a TF-pair on the DNA. As it is shown in the figure, there are four  different ways of binding for a TF-pair. The first two ways describe the ways of binding of a TF-pair on the same strand, so wether TF1 or TF2 is binding first or second. The last two ways describe the binding of a TF-pair on different stands as convergent or divergent.
 ![orientationbindingways](https://user-images.githubusercontent.com/93196332/159242431-6917dc68-66eb-42e0-a8ec-18251d0325ea.png)
 
-The results can be displayed in a heatmap or as a table with the TF-pair for each way of binding.
-
+The results can be displayed in a heatmap or as a table with the TF-pair for each way of binding.  
 Exemplary data with "WP2 - A8CPH_esophagus_muscularis_mucosa_c10" (Stromal cells)
 
 ![orientationheatmap_esophagusmucosa_C10Stromalcells](https://user-images.githubusercontent.com/93196332/160102077-83a2ed67-8f0c-4a9b-857d-bf5665f9e6a6.JPG)
@@ -33,8 +32,7 @@ Exemplary data with "WP2 - A8CPH_esophagus_muscularis_mucosa_c10" (Stromal cells
 ## Distance analysis
 In the distance analysis the binding distance between the TFs of a TF-pair is examined in more detail. For this analysis the results of a previously performed market basket analysis can be used. The results can be displayed in a figure with the counts over die binding distance for a specific TF-pair or as a table with the TF-pair and the information about the binding distance.
 
-Exemplary data with "WP2 - A8CPH_esophagus_muscularis_mucosa_c10" (Stromal cells)
-
+Exemplary data with "WP2 - A8CPH_esophagus_muscularis_mucosa_c10" (Stromal cells)  
 ![distanceplot_esophagusmucosa_C10Stromalcells](https://user-images.githubusercontent.com/93196332/160103778-c262c4a1-fe38-4b46-9765-bf765e8c82b1.JPG)
 
 
@@ -57,16 +55,18 @@ So the question is about the correlation between the binding distance and the or
 A preferred binding distance can be assumed if especially many grey/blue points occur more frequently at a certain range of a distance than in the other distances. These findings can be compared over the four different binding orientations and can be compared among each other. In addition to that the plots can be compared to other clusters and examined for similarities.
 
 ### Exemplary results
-In the first combiplot the cluster 10 of esophagus muscularis mucosa which was annotated as Stromal cells was used.
+In the first combiplot the cluster 10 of esophagus muscularis mucosa which was annotated as Stromal cells was used. It stands out that especially in the convergent plot (bottom left) are TF-pairs at a binding distance betweeen 0 and 20 occurring in clusters with a great peak heights and mainly in the convergent orientation. Also in the TF2-TF1 plot (top right) there are TF-pairs clustered at a binding distance of 35 and 45. In the plot of the TF1-TF2 and divergent orientation, the TF-pairs are spread over the whole range of the possible binding distances and no particular accumulations discernible.  
 
-Exemplary data with **"WP2 - A8CPH_esophagus_muscularis_mucosa_c10" (Stromal cells)**
-![top50combiplotorientationdistanceheatmap_esophagusmucosa_C10Stromalcells](https://user-images.githubusercontent.com/93196332/160107269-22c0b897-8691-4ffa-b3ec-7b3ddde959d3.JPG)
+Exemplary data with **"WP2 - A8CPH_esophagus_muscularis_mucosa_c10" (Stromal cells)**  
+![top50combiplotorientationdistanceheatmap_esophagusmucosa_C10Stromalcells](https://user-images.githubusercontent.com/93196332/160107269-22c0b897-8691-4ffa-b3ec-7b3ddde959d3.JPG)  
 
-In the second combiplot the cluster 3 of colon transverse which was annotated as Enterocytes was used.
-Exemplary data with **"WP2 - ACCQ1_colon_transverse_c3" (Enterocytes)**
+
+In the second combiplot the cluster 3 of colon transverse which was annotated as Enterocytes was used. In comparison to the combiplot the distribution of the TF-pairs looks different. There are no clusters in any of the plots visible. Only a slightly higher occurrence of binding distances between 0 and 20 are in the plots of the TF1-TF2 and TF2-TF1 orientation noticeable.  
+
+Exemplary data with **"WP2 - ACCQ1_colon_transverse_c3" (Enterocytes)**  
 ![top50combiplotorientationdistanceheatmap_colontransvers_C3Enterocytes](https://user-images.githubusercontent.com/93196332/160105751-cdc7a755-c2c2-4c06-8c7d-e2cdb9ee799e.JPG)
 
-
+As a result of those analysed clusters it is still not possible to make statements about the correlation of the binding orientation to the binding distance. But it can be seen that in the top50 TF-pairs of an orientation of a cluster there can be an accumulation of TF-pairs to a certain binding distance. In this context it could also be interesting to look further in the TF-pairs and literature sources.
 
 
 
