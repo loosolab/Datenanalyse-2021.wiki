@@ -85,6 +85,9 @@ Post TOBIAS snakemake pipeline
 >**Output**
 >> *Heatmap* 
 
+>![liver_heatmap](https://user-images.githubusercontent.com/81377794/160215528-da532355-43e8-4d03-b3bd-abc839ca6e67.png)
+
+
 ***IMGAES TODO***
 
 ### DefiningTF.py ###
