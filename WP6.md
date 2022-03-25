@@ -36,12 +36,14 @@ The general workflow of WP6´s in comparison to the other workpackages.
 ## 1. Are there TF co-occurrences which only appear in one cluster/ celltype of a tissue?
 ## 2. Are there differences in the binding distance between TF1 and TF2 of the same TF-pair?
 With this biological question we investigate if a same TF-pair can have different binding distances in two different clusters.
-For this we are looking at four different situations. First we are looking at **two cluster of the same celltype in a tissue**. Our assumption would be that if there is a difference in the binding distance it would be rather low since the two clusters are of the same celltype. As second we want to look at **two clusters from different celltypes in a tissue**. And there we would assume, if we find a difference it could be bigger than in the first investigation since the celltypes differ. The next one would be a look at **two clusters from the same celltype in different tissues**, where the difference could be bigger than with the same celltpye in one tissue. And as last we would look at different celltypes in different tissues, where the difference could be the most. Having those four different situations we can make an evalutation it there are differnences in the binding distance between the same TF-pairs and if the vary depending on the similarity of the two compared clusters.
+For this we are looking at four different situations. First we are looking at **two cluster of the same celltype in a tissue**. Our assumption would be that if there is a difference in the binding distance it would be rather low since the two clusters are of the same celltype. As second we want to look at **two clusters from different celltypes in a tissue**. And there we would assume, if we find a difference it could be bigger than in the first investigation since the celltypes differ. The next one would be a look at **two clusters from the same celltype in different tissues**, where the difference could be bigger than with the same celltpye in one tissue. And as last we would look at ** two different celltypes in different tissues**, where the difference could be the most. Having those four different situations we can make an evalutation it there are differnences in the binding distance between the same TF-pairs and if the vary depending on the similarity of the two compared clusters.
+### Exemplary results
 
-## 3. Are the TF co-occurences from the output of WP1, WP2 and WP3 comparable or different?
-## 4. Are there TF co-occurences with the newly discovered motifs of WP5?
-## 5. Are the top 50 TF-pairs of the binding orientation have a preferred binding distacne in a celltype?
-So the question is about the correlation between the binding distance and the orientation of the TF pairs. By looking at the top 50 TF of each way of binding we want to check if those TF-pairs have a preferred way of binding depending on the way of orientation. 
+## 3. Are the TF co-occurrences from the output of WP1, WP2 and WP3 comparable or different?
+## 4. Are there TF co-occurrences with the newly discovered motifs of WP5?
+## 5. Are the top 50 TF-pairs of the binding orientation have a preferred binding distance in a celltype?
+So the question is about the correlation between the binding distance and the orientation of the TF-pair in a chosen cluster. By looking at the top 50 TF-pairs of each way of binding we want to check if those TF-pairs have a preferred range of binding distance depending on the way of orientation. The results are visualized in an plot. 
+### Exemplary results
 
 
-## Results to biological questions
+
