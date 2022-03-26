@@ -42,8 +42,12 @@ Exemplary data with "WP2 - A8CPH_esophagus_muscularis_mucosa_c10" (Stromal cells
 
 
 # Workflow WP6
-The general workflow of WP6´s in comparison to the other workpackages.
+The general workflow of WP6 in comparison to the other workpackages.
 ![workflow_wp6](https://user-images.githubusercontent.com/24395860/159979311-ebcb7851-5b82-42b0-b40b-1a63a6f820ac.svg)
+
+WP1 and WP2 clustered single cell ATAC-Seq Data from 'A cell atlas of chromatin accessibility across 25 adult human tissues'. They provide those data as .bed-files to WP6. Each cluster (celltype), that was found by WP1/2, has his own .bed-file and they are organized per tissue. The .bed-files contain open-chromatin regions, which are investigated by WP6 with tfcomb to find Tf-co-occurences. For investigation of the data, WP6 uses a juypter-notbook per WP to import, analyse and answer WP6´s biological questions (BioQ1). The import per WP produces CombObj.pkl (market basket analysis), DiffComb.pkl and results with intersting TF-co-occurences (differential analysis), which are used in the following distance or orientation analysis, that are also done in different juypter-notebooks.
+
+WP3 is investigating the data of WP1/2 with TOBIAS. This tool is producing TF-binding-sites, that are investigated by WP6 with another tfcomb function, but with the same analysing steps, that are used for the data of WP1/2.        
 
 # What biological questions can be investigated with the notebooks of WP6? 
 ## 1. Are there TF co-occurrences which only appear in one cluster/ celltype of a tissue?
