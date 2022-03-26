@@ -8,7 +8,7 @@ A transcription factor (TF) is a Protein, that enhances or represses the transcr
 'Transcription factors: from enhancer binding to developmental control', François Spitz and Eileen E. M. Furlong, Nature Reviews Genetics, 2012
 
 ## What is the market basket analysis?
-The used python module in WP6 is based on a market basket analysis. It is a statistical analysis method commonly used for customer profiling. In that case you have for example different shopping items like milk and bread. Based on the customer transaction statements the commonly co-occurring items can be discribed, which are also called rules in the the TF-COMB application. The market basket analysis method is used in TF-COMB for the co-occurrences of transcription factors within a default window of 100 bp on the DNA.
+The python library tfcomb, which is used of WP6 to find TF-co-occurences, is based on a market basket analysis. A market basket analysis is a statistical analysis method, that is commonly used for customer profiling. In that case the bought items in the market basket of customers are investigated. Based on the customer transaction statements the commonly co-occurring items, that are bought together by the customers, can be found with the market basket analysis. In TF-comb a market basket analysis is used to find TF´s, which co-occure within a window (default 100 bp) on the DNA or specfic DNA-Region (open chromatin regions). The found TF-co-occurences in TF-COMB are called rules.
 
 ![MarketBasketAnalysis_picture](https://user-images.githubusercontent.com/93196332/159233217-782dda91-605a-41eb-bda3-055d4ae06bca.JPG)
 
