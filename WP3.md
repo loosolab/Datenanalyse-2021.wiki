@@ -13,7 +13,7 @@ For the analysis, transcription factors are clustered into families with similar
 How do we measure cell-type-specific transcription factor activity?
 -------------------------------------------------------------------
 
-The data that we analyse is ATAC-seq data. This means that the sample DNA has been processed with Tn5 transposase that cleaves the DNA into small fragments. Region with open chromatin are more susceptible to being fragemented, meaning regions with lots of cleavage sites are more accessible than those with less. In these open regions, we look for sequences that have not been cut. This suggest that the DNA in this open region was occupied by a protein, probably a transcription factor. This observation is done by [TOBIAS](https://github.com/loosolab/TOBIAS). TOBIAS first does a bias correction, as the transposase does not cleave every sequence equally and has a higher affinity to certain motifs. Afterwards, TOBIAS calculates "footprinting scores" based on the properties of the cutsites. Lastly, TOBIAS assigns these footprinting scores to possible transcription factors that could have bound to this sequence based on binding motifs found there. For more information on this process, please check the [TOBIAS wiki](https://github.com/loosolab/TOBIAS/wiki).
+The data that we analyse is ATAC-seq data. This means that the sample DNA has been processed with Tn5 transposase that cleaves the DNA into small fragments. Region with open chromatin are more susceptible to being fragemented, meaning regions with lots of cleavage sites are more accessible than those with fewer. In these open regions, we look for sequences that have not been cut. This suggest that the DNA in this open region was occupied by a protein, probably a transcription factor. This observation is done by [TOBIAS](https://github.com/loosolab/TOBIAS). TOBIAS first does a bias correction, as the transposase does not cleave every sequence equally and has a higher affinity to certain motifs. Afterwards, TOBIAS calculates "footprinting scores" based on the properties of the cutsites. Lastly, TOBIAS assigns these footprinting scores to possible transcription factors that could have bound to this sequence based on binding motifs found there. For more information on this process, please check the [TOBIAS wiki](https://github.com/loosolab/TOBIAS/wiki).
 Footprinting scores show a correlation to the expression level of the transcription factor, so it can be derived that a transcription factor with an exeptionally high footprinting score plays an active role in the inspected cell. 
 
 Workflow Overview
@@ -27,6 +27,14 @@ WP3 scripts
 
 Pre processing
 --------------
+For preprocessing Workpackage 3 provides two utility bash scripts, that can be used to sort and index .sam or .bam files, that WP2 produces. The Endproduct will be a sorted .bam file and a .bam.bai file as an index.
+Depending on the input file you want to use either "preprocessingSam.sh" "or preprocessingBam.sh". Both scripts can be started with the input filename as the single input parameter like this:
+```bash
+./preprocessingSam.sh sample.sam
+```
+
+Clustering
+----------
 
 TOBIAS snakemake pipeline
 -------------------------
