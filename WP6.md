@@ -54,12 +54,12 @@ WP5 does find possible new TF-motifs in the open chromatin regions in the data o
 
 # What biological questions can be investigated with the notebooks of WP6? 
 ## 1. Are there TF co-occurrences which only appear in one cluster/ celltype of a tissue?
-To answer this question the jupyter notebooks ```wp1_tf_cooccurences.ipynb```, ```wp2_tf_cooccurences.ipynb``` and ```wp3_tf_cooccurences.ipynb```are used. The answer of this question delivers interesting tf-co-occurences that could be used to identify a celltype or reveal special TF interrelationships of a celltypes in a tissue. For example if a TF co-occurrences only appears in one cluster/ celltype of a tissue, this TF-Pair could activate a gene, that encodes for a Protein, which is important for the cell differentiation. WP6 tries to identify those TF-pairs, so that they could be examined in the laboratory.
+To answer this question the jupyter notebooks ```wp1_tf_cooccurences.ipynb```, ```wp2_tf_cooccurences.ipynb``` and ```wp3_tf_cooccurences.ipynb```are used. The answer of this question delivers interesting tf-co-occurences that could be used to identify a celltype or reveal special TF interrelationships of a celltype in a tissue. For example if a TF co-occurrence only appears in one cluster/ celltype of a tissue, this TF-Pair could activate a gene, that encodes for a Protein, which is important for the cell differentiation. WP6 tries to identify those TF-pairs, so that they could be examined in the laboratory.
 ### Approach
 We import the data of WP1/2/3 and do a market basket analysis with tfcomb to find TF-co-occurences for each cluster/celltype that were found by WP1/2. The information, which cluster were found in which tissue is also saved. To find differences in the found TF-co-occurences between the cluster, we do a tfcomb differential analysis with all cluster/celltypes in a tissue. As a result the differences between all cluster are calculated through generating a log2foldchange (log2fc) for the cosine values of the tf-pairs. A log2fc for a TF-pair (TF1-TF2) of two cluster (cluster1/cluster2, contrast) with a high negative or high positve value, shows that this TF-pair is often found in one cluster but not in the other. While a log2fc near 0 shows that the TF-pair does appear in both cluster. As a result of this calculation a long rule list with the cosine´s and log2fc of the compared cluster is generate. Each tissue has one differential analysis with all cluster in it. The rule list of each tissue is filtered to find TF-pairs that only appear in one cluster. To find this TF-pairs the list is filtered seperately from the view of one cluster. This is done for each cluster. For the filtering all TF-pairs are removed from the list, that have a log2fc or cosine under or over a specific threshold. The used thresholds (log2fc = 0.1, cosine = 0.001) are calculated over all TF-pairs of each contrast with a tfcomb function. The resulting lists per cluster contain tf-pairs that show significant differences in the investigated cluster compared to all the other cluster of that tissue. The final step is to filter the list again, to find TF-pairs with the same log2fc in each contrast (compared cluster). The result is a list with TF co-occurrences which only appear in one cluster/ celltype of the investigated tissue. The last filter step works, because in the differential analysis, during the log2fc calculation, tfcomb is using a pseudo count, when the cosine of one tf-pair is 0 or does not exists. If the cosine is 0 in all compared cluster except one, each contrast contains the same value and indicates this tf pair only appear in this cluster.
 
 ### Result:
-In the investigated tissues (Tisues: WP1: 10, WP2: 8, WP3: 4) three cluster/celltypes could be found with TF co-occurrences that only appear in one cluster/ celltype of a tissue. This are ~5% of the investigated Cluster in WP2´s data (N=61)
+In the investigated tissues (Tissues: WP1: 10, WP2: 8, WP3: 4) three cluster/celltypes could be found with TF co-occurrences that only appear in one cluster/ celltype of a tissue. This are ~5% of all investigated Cluster in WP2´s data (N=61)
 
 right_lobe_of_liver_c5_Cholangiocytes:
 Count of found TF-pairs:     1
@@ -72,9 +72,19 @@ Count of found TF-pairs:     9
 Snapshot of the resulting list of the cluster: colon_transverse_c5_Microfold_cells
 <img width="991" alt="eg" src="https://user-images.githubusercontent.com/24395860/160291599-df2bab13-90c5-4844-a25e-b658d9c5e6ac.png">
 
+Furthermore 37% of WP1´s, 30 % of WP2´s and 26 % of WP3`s investigated cluster have tf-pairs that show a significant difference in the log2fc to the other cluster in the tissue. They do not have the same value for the log2fc, but have a value in the threshold, so this tf-pairs are significant different in the investigated celltypes of the tissue.
    
 <img width="742" alt="grafik" src="https://user-images.githubusercontent.com/24395860/160287707-eb857fd3-42d1-4569-8136-432fb9c36ad6.png">
 
+### Why do we not find more TF co-occurrences which only appear in one cluster/ celltype of a tissue?
+There could be serveral reasons:
+1. The clustering of WP1/2 could have faults. This would explain, why we cant find any only appearing TF-pair in WP1. They do a different clustering than WP2.  
+2. We are filtering very strictly. Due to this filtering many TF-pairs are filtered out. If we would allow TF-pairs to occure not only in one cluster of a tissue, but in 2, 3 or more, we could probably find some more interesting tf-pairs. Especially for tissues with a celltype that has more than one cluster this could lead to new results. Another approach could be to vary the thresholds.
+3. There just no TF-co-occurences that are only occureing in one cluster of a tissue.
+4. Our approach is not good. 
+...
+
+  
 
 ## 2. Are there differences in the binding distance between TF1 and TF2 of the same TF-pair?
 With this biological question we investigate if a same TF-pair can have different binding distances in two different clusters. We made this assumption because we saw that this was the case in our test data. Then we thought that not only the TF-pairs between clusters can vary but also the binding distance between transcription factors can change within a TF-pair for example in cluster A to cluster B.  
