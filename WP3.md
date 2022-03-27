@@ -27,17 +27,23 @@ WP3 scripts
 
 Pre processing
 --------------
-For preprocessing Workpackage 3 provides two utility bash scripts, that can be used to sort and index .sam or .bam files, that WP2 produces. The Endproduct will be a sorted .bam file and a .bam.bai file as an index.
-Depending on the input file you want to use either "preprocessingSam.sh" "or preprocessingBam.sh". Both scripts can be started with the input filename as the single input parameter like this:
+For preprocessing Workpackage 3 provides two utility bash scripts, that can be used to sort and index .sam or .bam files, that WP2 produces. The Endproduct will be a sorted .bam file and a .bam.bai file as the index.
+Depending on the input file you want to use either "preprocessingSam.sh" "or preprocessingBam.sh". Both scripts can be started with the input filename as the only input parameter like this:
 ```bash
 ./preprocessingSam.sh sample.sam
 ```
 
 Clustering
 ----------
+The clustering script produces a seperate .bam file for each cluster in the assignment table from WP2. It also generates a "snakemakeIn.txt" text file containing the paths and names of the newly created cluster .bam files for later use in the Snakemake pipeline.
+
+Running the clustering script:
+./cluster.py -b input/sample_sorted.bam -t input/cluster_assignment_table.tsv -o clusterBams/
+The parameters the script needs are the .bam file (-b), the .tsv file (-t) and the desired output path (-o).
 
 TOBIAS snakemake pipeline
 -------------------------
+Before running the snakemake pipeline you need to prepare the "config.yaml" to suit your needs. The one provided in this repository can be used as a template. Below the data you can paste the content of "snakemakeIn.txt" produced by the clustering script. Please also check the paths below run_info and make sure they point to the correct files for your analysis.
 
 Post TOBIAS snakemake pipeline
 ------------------------------
