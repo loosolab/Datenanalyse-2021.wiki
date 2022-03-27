@@ -55,33 +55,24 @@ WP5 does find possible new TF-motifs in the open chromatin regions in the data o
 # What biological questions can be investigated with the notebooks of WP6? 
 ## 1. Are there TF co-occurrences which only appear in one cluster/ celltype of a tissue?
 ## 2. Are there differences in the binding distance between TF1 and TF2 of the same TF-pair?
-With this biological question we investigate if a same TF-pair can have different binding distances in two different clusters.
-For this we are looking at four different situations. First we are looking at **two cluster of the same celltype in a tissue**. Our assumption would be that if there is a difference in the binding distance it would be rather low since the two clusters are of the same celltype. As second we want to look at **two clusters from different celltypes in a tissue**. And there we would assume, if we find a difference it could be bigger than in the first investigation since the celltypes differ. The next one would be a look at **two clusters from the same celltype in different tissues**, where the difference could be bigger than with the same celltpye in one tissue. And as last we would look at **two different celltypes in different tissues**, where the difference could be the most. Having those four different situations we can make an evalutation it there are differnences in the binding distance between the same TF-pairs and if the vary depending on the similarity of the two compared clusters.
+With this biological question we investigate if a same TF-pair can have different binding distances in two different clusters. We made this assumption because we saw that this was the case in our test data. Then we thought that not only the TF-pairs between clusters can vary but also the binding distance between transcription factors can change within a TF-pair for example in cluster A to cluster B.  
+
 ### Exemplary results
-a)  
-![distancedistribution_esophagus mucosa cluster1 fibroblasts vs  esophagus mucosa cluster7 fibroblasts](https://user-images.githubusercontent.com/93196332/160156340-0969c052-0a3e-4ff9-9cf5-e81f72ec7069.JPG)
-![distanceplot_esophagus mucosa cluster1 fibroblasts vs  esophagus mucosa cluster7 fibroblasts](https://user-images.githubusercontent.com/93196332/160156338-8c4e66aa-e5e0-4159-b024-d099ff6995ad.JPG)
 
-b)  
-![distancedistribution_esophagus mucosa cluster1 fibroblasts vs  esophagus mucosa cluster9 adipocyte progenitor cells](https://user-images.githubusercontent.com/93196332/160156336-6d3e1e3f-fc20-452b-98a7-f4c3da60a698.JPG)
-![distanceplot_esophagus mucosa cluster1 fibroblasts vs  esophagus mucosa cluster9 adipocyte progenitor cells](https://user-images.githubusercontent.com/93196332/160156335-8edc848b-18b3-4145-b57d-b388e8d88c40.JPG)
+Exemplary data with **"WP2 - A8CPH_esophagus_muscularis_mucosa_c1 (Fibroblasts) vs. ACCQ1_colon_transverse/ACCQ1_colon_transverse_c3 (Enterocytes)**
+So in the first plot you see the distribution of the difference in binding distance. You see the occurence of TF-pairs over the particular difference in binding distance. We sorted out the TF-pairs according to peak height under 2.8 and TF-pair count under 100. A zero distance in binding distance means that the transcription factors in a TF-pair have the same binding distance in different clusters. So if there is a high occurence in the zero difference in binding distances a lot of TF-pairs have the same binding distance. But is is important to check the number of TF-pairs combinations that are found in both clusters if you want to compare several plots. Since less found TF-pairs combinations between two cluster result in less zero differences in binding distances and can not be compared one to one with ´two cluster with twice as many commmon TF-pairs.  
 
-c)  
-![distancedistribution_esophagus mucosa cluster1 fibroblasts vs  colon cluster7 fibroblasts](https://user-images.githubusercontent.com/93196332/160156333-a00a9c5d-2939-410a-ba8f-9485fdf31462.JPG)
-![distanceplot_esophagus mucosa cluster1 fibroblasts vs  colon cluster7 fibroblasts](https://user-images.githubusercontent.com/93196332/160156329-ff03352d-a9bb-4aa9-8f07-c765b1e24254.JPG)
+![distancedistribution_esophagus mucosa cluster1 fibroblasts vs   colon cluster3 enterocytes](https://user-images.githubusercontent.com/93196332/160276907-ef2d40ac-a5cb-499f-824a-faf73aec4e99.JPG)  
+In the secound plot you can see the difference in distance over the TF-pairs and and the average peak height of those achieved by the color gradation from yellow to blue. We sorted out the TF-pairs according to peak height under 2.8, TF-pair count under 100, a difference in binding distance above 10 and ranked and plotted then the top100 regarding the noisiness. You can use this plot to pick interesting TF-pairs and look them up more closely or compare the plot between different celltype clusters.
 
-d)  
-![distancedistribution_esophagus mucosa cluster1 fibroblasts vs   colon cluster3 enterocytes](https://user-images.githubusercontent.com/93196332/160156327-4930062f-971e-4bc4-a43c-1faef789c07c.JPG)
-![distanceplot_esophagus mucosa cluster1 fibroblasts vs   colon cluster3 enterocytes](https://user-images.githubusercontent.com/93196332/160156323-b5b0e2c9-ed63-4925-90e1-73d95edd0436.JPG)
-
-
+![distanceplot_esophagus mucosa cluster1 fibroblasts vs   colon cluster3 enterocytes](https://user-images.githubusercontent.com/93196332/160276917-5259f5be-1aef-46a5-bba3-89a82f6d77c6.JPG)
 
 
 
 ## 3. Are the TF co-occurrences from the output of WP1, WP2 and WP3 comparable or different?
 ## 4. Are there TF co-occurrences with the newly discovered motifs of WP5?
 ## 5. Are the top 50 TF-pairs of the binding orientation have a preferred binding distance in a celltype?
-So the question is about the correlation between the binding distance and the orientation of the TF-pair in a chosen cluster.It was hypothesised that the binding distance could be greater if the TF-pair binds on the same strand as if they bind on two strands due to spatial restrictions. By looking at the top 50 TF-pairs of each way of binding we want to check if those TF-pairs have a preferred range of binding distance depending on the way of orientation. The results are visualized in an plot.
+So the question is about the correlation between the binding distance and the orientation of the TF-pair in a chosen cluster. It was hypothesised that the binding distance could be greater if the TF-pair binds on the same strand as if they bind on two strands due to spatial restrictions. By looking at the top 50 TF-pairs of each way of binding we want to check if those TF-pairs have a preferred range of binding distance depending on the way of orientation. The results are visualized in an plot.
 
 A preferred binding distance can be assumed if especially many grey/blue points occur more frequently at a certain range of a distance than in the other distances. These findings can be compared over the four different binding orientations and can be compared among each other. In addition to that the plots can be compared to other clusters and examined for similarities.
 
