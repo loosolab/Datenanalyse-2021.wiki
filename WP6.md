@@ -102,7 +102,10 @@ In the secound plot you can see the difference in distance over the TF-pairs and
 
 
 ## 3. Are the TF co-occurrences from the output of WP1, WP2 and WP3 comparable or different?
+Due to time we could not finish to work on this question, because the imports of all tissues was not completed. For kind of results please see question 1.  Basically we would like to compare the results from question 1 for the different data of WP1/2/3. It would be interesting to see if we find the same only appearing TF-co-occurences with the data of all three WP´s or a nearly same count of TF-pairs.
 ## 4. Are there TF co-occurrences with the newly discovered motifs of WP5?
+WP5 find new TF-motifs in the data of WP3. WP6 offers a notebook that merges the new motifs to the existing tf-motifs in a jaspar file. This merged jaspar file could be used to run the market basket analysis and investigate if the new motifs have tf-co-occurences.
+Due to time we could not run the analysis with the new motifs.
 ## 5. Are the top 50 TF-pairs of the binding orientation have a preferred binding distance in a celltype?
 So the question is about the correlation between the binding distance and the orientation of the TF-pair in a chosen cluster. It was hypothesised that the binding distance could be greater if the TF-pair binds on the same strand as if they bind on two strands due to spatial restrictions. By looking at the top 50 TF-pairs of each way of binding we want to check if those TF-pairs have a preferred range of binding distance depending on the way of orientation. The results are visualized in an plot.
 
