@@ -54,6 +54,13 @@ WP5 does find possible new TF-motifs in the open chromatin regions in the data o
 
 # What biological questions can be investigated with the notebooks of WP6? 
 ## 1. Are there TF co-occurrences which only appear in one cluster/ celltype of a tissue?
+To answer this question the jupyter notebooks ```wp1_tf_cooccurences.ipynb```, ```wp2_tf_cooccurences.ipynb``` and ```wp3_tf_cooccurences.ipynb```are used. The answer of this question delivers interesting tf-co-occurences that could be used to identify a celltype or reveal special TF interrelationships of a celltypes in a tissue. For example if a TF co-occurrences only appears in one cluster/ celltype of a tissue, this TF-Pair could activate a gene, that encodes for a Protein, which is important for the cell differentiation. WP6 tries to identify those TF-pairs, so that they could be examined in the laboratory.
+### Approach
+We import the data of WP1/2/3 and do a market basket analysis with tfcomb to find TF-co-occurences for each cluster/celltype that were found by WP1/2. The information, which cluster were found in which tissue is also saved. To find differences in the found TF-co-occurences between the cluster, we do a tfcomb differential analysis with all cluster/celltypes in a tissue. As a result the differnces between all cluster are calculated through generating a log2foldchange (log2fc) for the cosine values   
+   
+<img width="742" alt="grafik" src="https://user-images.githubusercontent.com/24395860/160287707-eb857fd3-42d1-4569-8136-432fb9c36ad6.png">
+
+
 ## 2. Are there differences in the binding distance between TF1 and TF2 of the same TF-pair?
 With this biological question we investigate if a same TF-pair can have different binding distances in two different clusters. We made this assumption because we saw that this was the case in our test data. Then we thought that not only the TF-pairs between clusters can vary but also the binding distance between transcription factors can change within a TF-pair for example in cluster A to cluster B.  
 
