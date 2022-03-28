@@ -32,6 +32,7 @@ Depending on the input file you want to use either "preprocessingSam.sh" "or pre
 ```bash
 ./preprocessingSam.sh sample.sam
 ```
+The scripts are using [Samtools](http://www.htslib.org/].
 
 Clustering
 ----------
@@ -45,16 +46,16 @@ TOBIAS snakemake pipeline
 -------------------------
 Before running the snakemake pipeline you need to prepare the "config.yaml" to suit your needs. The one provided in this repository can be used as a template. Below "data" you can paste the content of "snakemakeIn.txt" produced by the clustering script. Please also check the paths below "run_info" and make sure they point to the correct files for your analysis. For more details on the pipline check the [TOBIAS snakemake repository](https://github.molgen.mpg.de/loosolab/TOBIAS_snakemake).
 
-If it is your first run you might need to update the snakemake version inside your TOBIAS snakemake environment:
-```bash
-conda activate tobias_snakemake_env
-pip install --upgrade snakemake
-```
-Then you can run the snakemake pipeline like this:
+You can run the snakemake pipeline like this:
 ```bash
 conda activate tobias_snakemake_env
 snakemake --configfile config.yaml --use-conda --cores [NUMBER_OF_CORES] --conda-prefix /tmp --keep-going
 ```
+The parameter "--configfile" followd by the path to the file is required to tell snakemake which file to use.
+"--use-conda" tells snakemake to use the anaconda to manage the environments during the analysis.
+"--cores" followed by a number sets the number of parallel processes snakemake can run at the same time.
+"--conda-prefix" followed by a path sets the path for temporary conda environments during the run.
+"--keep-going" tells snakemake to continue executing all tasks that it can even if it encounters an error in one of them. It is optional and should not be neccessary. 
 
 Post TOBIAS snakemake pipeline
 ------------------------------
