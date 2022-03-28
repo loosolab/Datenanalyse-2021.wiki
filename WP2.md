@@ -25,8 +25,14 @@ The cluster assignment table and narrowPeak files are created with [ preprocessi
 
 # Scripts
 ## SnapTools
+Requirements:
+* .fastq files Tissue.R1.fastq.gz and tissue.R2.fastq.gz
+* bwa installed as aligner
+* genome.fa file matching the tissue genome
+* chrom.sizes file matching the geome 
+
 To create .bam and .snap files we use a script based on [SnapTools](https://github.com/r3fang/SnapTools).
-[SnapTools](https://github.com/r3fang/SnapTools)and all requirements need to be installed.
+[SnapTools](https://github.com/r3fang/SnapTools) and all requirements need to be installed.
 The genome.fa file needs to be indexed as explained in the tutorial from [SnapTools](https://github.com/r3fang/SnapTools)
 
 ```console
@@ -38,6 +44,28 @@ The genome.fa file needs to be indexed as explained in the tutorial from [SnapTo
      --chrom-sizes="PATH" \
      --cores=NUMCORES
 ```
+
+The .bam format from SnapTools needs to be parsed for WP3.
+The Barcode will be added in the Tags section.
+The SCRIPTLINKTODO using [Pysam](https://github.com/pysam-developers/pysam) will create the right format:
+
+```console
+.parsebam.py "PATH/BAMFILE.bam"
+```
+.bam example Before:
+```console
+AAACTACCAGAAACCCGAGATA:K00168:263:H7WNNBBXY:7:1111:7222:46750	77	*	0	0	*	*	0	0	CGGCTGTCCCTGTCCATGACACGCTCACCGCGCCTCAGATGTGTATAAGAG	<AA<A7FJFJJFJJJJJJJJJJJJJJJJJJJJJJFJJAJJFJFJJJJJJJJ	AS:i:0	XS:i:0
+AAACTACCAGAAACCCGAGATA:K00168:263:H7WNNBBXY:7:1111:7222:46750	141	*	0	0	*	*	0	0	GGATACATGAGCTGCATGTGCAGCTTTGCTCCACACGGACACATCAACCAC	---77-7<--<777-A-FAJJ-----77---7-7A---7-7<J<F---<-A	AS:i:0	XS:i:0
+AAACTACCAGAAACCCGAGATA:K00168:263:H7WNNBBXY:7:1227:9110:46188	77	*	0	0	*	*	0	0	GTCCCTGTCCCTCACAGCCTCACCGTCTCCGCCTCAGATGTGTATAAGAGA	AAAF<FFJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ<JJJJJJJJFJJJ	AS:i:0	XS:i:0
+```
+.bam example after:
+```console
+K00168:263:H7WNNBBXY:7:1111:7222:46750	77	*	0	0	*	*	0	0	CGGCTGTCCCTGTCCATGACACGCTCACCGCGCCTCAGATGTGTATAAGAG	<AA<A7FJFJJFJJJJJJJJJJJJJJJJJJJJJJFJJAJJFJFJJJJJJJJ	AS:i:0	XS:i:0	CB:Z:AAACTACCAGAAACCCGAGATA
+K00168:263:H7WNNBBXY:7:1111:7222:46750	141	*	0	0	*	*	0	0	GGATACATGAGCTGCATGTGCAGCTTTGCTCCACACGGACACATCAACCAC	---77-7<--<777-A-FAJJ-----77---7-7A---7-7<J<F---<-A	AS:i:0	XS:i:0	CB:Z:AAACTACCAGAAACCCGAGATA
+K00168:263:H7WNNBBXY:7:1227:9110:46188	77	*	0	0	*	*	0	0	GTCCCTGTCCCTCACAGCCTCACCGTCTCCGCCTCAGATGTGTATAAGAGA	AAAF<FFJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ<JJJJJJJJFJJJ	AS:i:0	XS:i:0	CB:Z:AAACTACCAGAAACCCGAGATA
+
+```
+
 ## SnapATAC
 The next lines explain the usage of the [preprocessing_WP2.R script](wp2/preprocessing_WP2.R). This script is based on [this tutorial](https://github.com/r3fang/SnapATAC/blob/master/examples/10X_brain_5k/README.md) of SnapATAC.
 
