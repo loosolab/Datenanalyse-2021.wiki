@@ -1,6 +1,8 @@
 # About WP2
 WP2 is using [SnapATAC](https://github.com/r3fang/SnapATAC) for several preprocessing steps of the raw snATAC-seq .fastq files like barcode filtering, bin filtering, clustering and peak calling of each cluster. It's also possible to annotate cell types of each cluster using [Uropa](https://github.com/loosolab/UROPA), [Panglao DB](https://panglaodb.se) and the created peak files. Please note that the cell type annotation script is still experimental.
 # Workflow
+This chapter will give a short overview over the worklow in our workpackage. In the scipts section is a detailed description of each script.
+
 ![WP2_Workflow drawio (5)](https://user-images.githubusercontent.com/65766169/160383577-639d66ee-af0a-4bf5-922b-183c92b1ec94.png)
 
 ### Create .bam and .snap file
@@ -10,6 +12,7 @@ Beside these files TODO GENEFILES are needed.
 
 The [fasta-to-snap.sh](https://github.com/loosolab/Datenanalyse-2021/blob/wp2/wp2/fasta-to-snap.sh) script will create the files based on [SnapTools](https://github.com/r3fang/SnapTools)
 
+Workpackage 3 needs a different format in the .bam file so with the [parsebam.py](https://github.com/loosolab/Datenanalyse-2021/blob/wp2/wp2/parsebam.py) the format can be parsed.
 
 # Scripts
 ## SnapTools
