@@ -32,7 +32,7 @@ Depending on the input file you want to use either "preprocessingSam.sh" "or pre
 ```bash
 ./preprocessingSam.sh sample.sam
 ```
-The scripts are using [Samtools](http://www.htslib.org/].
+The scripts are using [Samtools](http://www.htslib.org/).
 
 Clustering
 ----------
