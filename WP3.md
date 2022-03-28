@@ -43,7 +43,18 @@ The parameters the script needs are the .bam file (-b), the .tsv file (-t) and t
 
 TOBIAS snakemake pipeline
 -------------------------
-Before running the snakemake pipeline you need to prepare the "config.yaml" to suit your needs. The one provided in this repository can be used as a template. Below the data you can paste the content of "snakemakeIn.txt" produced by the clustering script. Please also check the paths below run_info and make sure they point to the correct files for your analysis.
+Before running the snakemake pipeline you need to prepare the "config.yaml" to suit your needs. The one provided in this repository can be used as a template. Below "data" you can paste the content of "snakemakeIn.txt" produced by the clustering script. Please also check the paths below "run_info" and make sure they point to the correct files for your analysis. For more details on the pipline check the [TOBIAS snakemake repository](https://github.molgen.mpg.de/loosolab/TOBIAS_snakemake).
+
+If it is your first run you might need to update the snakemake version inside your TOBIAS snakemake environment:
+```bash
+conda activate tobias_snakemake_env
+pip install --upgrade snakemake
+```
+Then you can run the snakemake pipeline like this:
+```bash
+conda activate tobias_snakemake_env
+snakemake --configfile config.yaml --use-conda --cores [NUMBER_OF_CORES] --conda-prefix /tmp --keep-going
+```
 
 Post TOBIAS snakemake pipeline
 ------------------------------
