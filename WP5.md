@@ -139,7 +139,3 @@ All outputs of this script will be written into the directory called 'similarity
 ## eval_motif_similarity.sh
 | parameter | input | required | description| default | 
 |--|--|--|--|--|
-
-## Output 
-### Structure
-### Description of directories
