@@ -72,6 +72,7 @@ Count of found TF-pairs:     27
 
 colon_transverse_c5_Microfold_cells: 
 Count of found TF-pairs:     9
+
 Snapshot of the resulting list of the cluster: colon_transverse_c5_Microfold_cells
 <img width="991" alt="eg" src="https://user-images.githubusercontent.com/24395860/160291599-df2bab13-90c5-4844-a25e-b658d9c5e6ac.png">
 
