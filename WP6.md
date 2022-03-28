@@ -52,7 +52,10 @@ WP3 is investigating the data of WP1/2 with TOBIAS. This tool is producing TF bi
 
 WP5 does find possible new TF-motifs in the open chromatin regions in the data of WP3. WP6 is using those new TF-motifs to find TF co-occurrences with those new motifs. The motifs are delivered to WP6 as a position frequency matrix in a jaspar file format. A python notebook exists (wp5_new_motif*.ipynb), that merges the new motifs of WP5 to the jaspar_vertebrates-file, that is already used for WP1/2/3´s tfcomb analyses. As soon as new motifs of WP5 are delivered the new motifs can be merged and the whole analysis could be ran again with the newly found motifs.           
 
-# What biological questions can be investigated with the notebooks of WP6? 
+# What biological questions can be investigated with the notebooks of WP6?  
+In the following chapters the biological questions are explained and examplary results are shown. Also the approach of the jupyter notebooks are explained. The detailed steps of each notebook are explained in the notebook itself.
+
+
 ## 1. Are there TF co-occurrences which only appear in one cluster/ celltype of a tissue?
 To answer this question the jupyter notebooks ```wp1_tf_cooccurences.ipynb```, ```wp2_tf_cooccurences.ipynb``` and ```wp3_tf_cooccurences.ipynb```are used. The answer of this question delivers interesting TFco-occurrences that could be used to identify a celltype or reveal special TF interrelationships of a celltype in a tissue. For example if a TF co-occurrence only appears in one cluster/ celltype of a tissue, this TF-Pair could activate a gene, that encodes for a protein, which is important for the cell differentiation. WP6 tries to identify those TF-pairs, so that they could be examined in the laboratory.
 ### Approach
