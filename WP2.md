@@ -26,6 +26,22 @@ The cluster assignment table and narrowPeak files are created with [ preprocessi
 ## SnapTools
 ...
 ## SnapATAC
+The next lines explain the usage of the [preprocessing_WP2.R](wp2/preprocessing_WP2.R)-script. This script is based on [this tutorial](https://github.com/r3fang/SnapATAC/blob/master/examples/10X_brain_5k/README.md) of SnapATAC.
+
+The following libraries are required:
+```R
+library(GenomicRanges)  
+library(SnapATAC)
+library(viridisLite)
+library(ggplot2)
+library(rtracklayer)
+```
+
+We provide a [blacklist file](wp2/hg38-blacklist.v2_parsed.bed) for specific regions of the hg38 genome
+
+```R
+
+```
 ...
 ## Cell  type annotation
 ...
