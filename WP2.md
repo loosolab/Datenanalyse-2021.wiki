@@ -133,11 +133,133 @@ x.sp = x.sp[, idy, mat="bmat"];
 x.sp
 ```
 
+Dimensional reduction and clustering begins with performing diffusion maps on the bin matrix and showing the first 25 pairs of eigenvectors:
 ```R
+x.sp = runDiffusionMaps(
+  obj=x.sp,
+  input.mat="bmat",
+  num.eigs=50
+)
 
+show first 25 pairs of eigenvectors
+png(filename="eigenvectors.png", width=6, height=4, units="in", res=300)
+plotDimReductPW(
+  obj=x.sp,
+  eigs.dims=1:50,
+  point.size=0.3,
+  point.color="grey",
+  point.shape=19,
+  point.alpha=0.6,
+  down.sample=5000,
+  pdf.file.name=NULL,
+  pdf.height=7,
+  pdf.width=7
+)
+dev.off()
 ```
-```R
+![vectors](https://user-images.githubusercontent.com/79805670/160450795-125d2e29-45ba-495a-9e20-4368cabb85ac.png)
 
+The first pair which looks like a "blob" will be selected:
+```R
+v_pair = 4
+```
+
+Now dimensional reduction will be continued with the firt 4 eigenvectors:
+```R
+x.sp = runKNN(
+  obj=x.sp,
+  eigs.dims=1:v_pair,
+  k=200
+)
+```
+
+After perfoming R-igraph on the snap object the t-sne clustering is done and finally visualized:
+```R
+x.sp=runCluster(
+  obj=x.sp,
+  tmp.folder=tempdir(),
+  louvain.lib="R-igraph",
+  seed.use=10
+)
+
+x.sp@metaData$cluster = x.sp@cluster
+
+# calculate t-sne
+x.sp = runViz(
+  obj=x.sp, 
+  tmp.folder=tempdir(),
+  dims=2,
+  eigs.dims=1:v_pair, 
+  method="Rtsne",
+  seed.use=10
+)
+
+# plot t-sne
+png(filename="t-sne.png", width=6, height=6, units="in", res=300)
+plotViz(
+  obj=x.sp,
+  method="tsne", 
+  main=sample_name,
+  point.color=x.sp@cluster, 
+  point.size=0.8, 
+  point.shape=19, 
+  point.alpha=0.8, 
+  text.add=TRUE,
+  text.size=1.5,
+  text.color="black",
+  text.halo.add=TRUE,
+  text.halo.color="white",
+  text.halo.width=0.2,
+  #down.sample=10000,
+  legend.add=FALSE
+)
+dev.off()
+```
+
+To save a cluster assignment table the following code can be executed:
+```R
+ca_table = do.call(rbind, Map(data.frame, cell_name=x.sp@barcode, cluster=x.sp@cluster))
+write.table(ca_table,"cluster_assignment_table.txt", sep = "\t", quote = FALSE, row.names = FALSE)
+```
+
+For peak calling a new folder is being created:
+```R
+dir.create(file.path(getwd(), "peaks"))
+setwd(file.path(getwd(), "peaks"))
+```
+
+The next lines of code will perform a peak calling of each cluster with more than 100 cells and saves a combined peak file with all peaks:
+```R
+clusters.sel = names(table(x.sp@cluster))[which(table(x.sp@cluster) > 100)]
+peaks.ls = mclapply(seq(clusters.sel), function(i){
+  print(clusters.sel[i])
+  runMACS(
+    obj=x.sp[which(x.sp@cluster==clusters.sel[i]),], 
+    output.prefix=paste0(paste(sample_name, ".", sep=""), gsub(" ", "_", clusters.sel)[i]),
+    path.to.snaptools="/usr/local/bin/snaptools",
+    path.to.macs="/usr/local/bin/macs2",
+    gsize="hs", # mm, hs, etc
+    buffer.size=500, 
+    num.cores=6,
+    macs.options="--nomodel --shift 100 --ext 200 --qval 5e-2 -B --SPMR",
+    tmp.folder=tempdir()
+  )
+}, mc.cores=6);
+# assuming all .narrowPeak files in the current folder are generated from the clusters
+peaks.names = system("ls | grep narrowPeak", intern=TRUE)
+peak.gr.ls = lapply(peaks.names, function(x){
+  peak.df = read.table(x)
+  GRanges(peak.df[,1], IRanges(peak.df[,2], peak.df[,3]))
+})
+peak.gr = reduce(Reduce(c, peak.gr.ls))
+peak.gr
+
+# create a cell-by-peak matrix
+peaks.df = as.data.frame(peak.gr)[,1:3]
+write.table(peaks.df,file = "peaks.combined.bed",append=FALSE,
+              quote= FALSE,sep="\t", eol = "\n", na = "NA", dec = ".", 
+              row.names = FALSE, col.names = FALSE, qmethod = c("escape", "double"),
+              fileEncoding = "")
 ```
 ...
 ## Cell  type annotation
