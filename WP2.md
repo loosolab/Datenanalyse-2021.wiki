@@ -26,7 +26,7 @@ The cluster assignment table and narrowPeak files are created with [ preprocessi
 ## SnapTools
 ...
 ## SnapATAC
-The next lines explain the usage of the [preprocessing_WP2.R](wp2/preprocessing_WP2.R)-script. This script is based on [this tutorial](https://github.com/r3fang/SnapATAC/blob/master/examples/10X_brain_5k/README.md) of SnapATAC.
+The next lines explain the usage of the [preprocessing_WP2.R script](wp2/preprocessing_WP2.R). This script is based on [this tutorial](https://github.com/r3fang/SnapATAC/blob/master/examples/10X_brain_5k/README.md) of SnapATAC.
 
 The following libraries are required:
 ```R
@@ -37,7 +37,56 @@ library(ggplot2)
 library(rtracklayer)
 ```
 
-We provide a [blacklist file](wp2/hg38-blacklist.v2_parsed.bed) for specific regions of the hg38 genome
+We provide a [blacklist file](wp2/hg38-blacklist.v2_parsed.bed) for specific regions of the hg38 genome. Add the paths of the blacklist file and the corresponding [gtf file](http://ftp.ensembl.org/pub/release-104/gtf/homo_sapiens/):
+```R
+blacklist_regions = "path" # path to blacklist file
+gtf.gr = rtracklayer::import("path") # path to .gtf file
+```
+
+Next, create a folder for the analysis and load a .snap file which has been created with SnapTools before:
+```R
+# load .snap file
+s_file="path" # path to .snap file
+sample_name = "sample" # sample name (folder name)
+
+# set/getwd and create folder
+setwd("/home/rstudio/workspaces/stud3/rstudio_workspace/Datenanalyse_2/Datenanalyse-2021")
+dir.create(file.path(getwd(), sample_name))
+setwd(file.path(getwd(), sample_name))
+
+x.sp = createSnap(
+  file=s_file,
+  sample=sample_name,
+  num.cores=6
+)
+x.sp
+```
+
+After loading the .snap file to a snap object, add the bin matrix:
+```R
+# add bin matrix
+x.sp = addBmatToSnap(x.sp, bin.size=5000, num.cores=6)
+x.sp = makeBinary(x.sp, mat="bmat")
+x.sp
+```
+
+The next lines will perform the barcode filtering.
+```R
+# barcode filtering
+gene.gr = gtf.gr[gtf.gr$type == "gene"]
+# extract promoter region for each gene
+promoter.gr = reduce(promoters(gene.gr, upstream=2000, downstream=0))
+# find promoter overlapping bins 
+ov = findOverlaps(x.sp@feature, promoter.gr)
+idy = queryHits(ov)
+log_cov = log10(SnapATAC::rowSums(x.sp, mat="bmat")+1)
+promoter_ratio = Matrix::rowSums(x.sp@bmat[,idy]) / Matrix::rowSums(x.sp@bmat)
+png(filename="barcodes.png", width=6, height=4, units="in", res=300)
+plot(log_cov, promoter_ratio, cex=0.5, col="grey", xlab="log(count(bins))", ylab="Promoter ratio", ylim=c(0,1 ))
+dev.off()
+```
+barcodes.png show the promoter ratio and bin coverage of all cells:
+
 
 ```R
 
