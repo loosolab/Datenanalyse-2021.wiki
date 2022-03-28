@@ -8,7 +8,7 @@ The first step in our workpackage workflow is the creation of a .bam and .snap f
 This fastq files are the results from an atac sequencing. The fastq files we used in our project can be found in http://renlab.sdsc.edu/kai/data/fastq/
 Beside these files TODO GENEFILES are needed.
 
-The fasta-to-snap.sh script will create the files based on [SnapTools](https://github.com/r3fang/SnapTools)
+The [fasta-to-snap.sh](https://github.com/loosolab/Datenanalyse-2021/blob/wp2/wp2/fasta-to-snap.sh) script will create the files based on [SnapTools](https://github.com/r3fang/SnapTools)
 
 
 # Scripts
