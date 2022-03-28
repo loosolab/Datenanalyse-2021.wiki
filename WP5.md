@@ -1,21 +1,145 @@
 # About WP5
 
 ## Goal: De Novo Motifs
+ATAC-seq can be used to detect the genome-wide accessibility of chromatin. In the open chromatin regions, footprints can be identified as small areas of lower read coverage that can be caused by transcription factors bound at these sites. However, not all footprints can be traced to known transcription factor motifs, suggesting the existence of unidentified motifs. To discover de novo motifs, the motif discovery pipeline can be used. 
+WP5 offers the possibility to run this pipeline for single cell data in a fully automated way, including the creation of the configuration files.  Furthermore, the work package contains some scripts to analyse the newly discovered motifs and to provide first insights into their possible biological significance.
 
 ## Biology behind data (human)
 ![biology_features](https://user-images.githubusercontent.com/85103035/153726727-48eb65c7-2c5e-442d-8081-d08c222206e5.png)
 
+# Dependencies
+This work package depends crucially on 2 other tools.
+
+* [TOBIAS](https://github.com/loosolab/TOBIAS)
+* [motif discovery pipeline](https://github.com/loosolab/motif-discovery-pipeline)
+
+Thus, these must be installed before the pipeline can be used. 
+To ensure complete automation, the corresponding environments with the respective names ("TOBIAS_ENV" and "snakemake") must be available. Furthermore, an environment for plotting (name = "plotting") should be created. A suitable YAML file is supplied for this.
 
 # Overview of the workflow
 ![workflow_non_transparent](https://user-images.githubusercontent.com/93283707/160496509-acbb19da-efdb-481c-bec9-88fc2e53e227.png)
 
+This work package consists of several scripts that can be executed individually or as a cascading pipeline.
+
+Before you start the pipeline (or the individual scripts), it is important to adjust the [configuration file with the global variables](#global-variables). After adjusting the configuration file, you can start the pipeline with the following command:
+
+```
+./run_all.sh
+```
+
+Please make sure that you execute this command in the directory where the script *run_all.sh* is located, as this is a normal bash-script call.
+
+If you want to activate the step ["check logs"](#check-logs) after the motif discovery, you can do this by adding the flag `--check-logs` or `-c`. In this case, the pipeline would be started as follows:
+
+```
+./run_all.sh --check-logs
+```
+> **Caution**: The Pipeline requires some time to run. If you are working via an SSH connection, it is recommended start this script in a screen
+
+The individual steps of the pipeline are described in the following sections.
+
+## Global variables
+Before you start the pipeline (or the individual scripts), it is important to adjust the configuration file with the global variables. To do this, please open global_vars.cnf and adjust the 7 specified variables.
+
+| Variable | Meaning | Comment |
+| ---------|---------|---------|
+| PROJECT_DIR | Path to the folder to which all outputs are to be written |  |
+| TBSDIR | Path to WP3 output | This should contain folders with the according tissue names, in which there is a subfolder with the TOBIAS output  |
+| MDP_PIPELINE | Path to your installation of the motif discovery pipeline|  |
+| GENOME | Genome fasta of the analysed organism. | It should be the same file that was used in the preceeding work packages. |
+| GTF | GTF of the analysed organism. | It should be the same file that was used in the preceeding work packages. |
+| DATA_PREP_DIR | Directory where the output of the data preparation (WP2) is stored. | This is needed to assign cell type names. The specified folder should contain subfolders with names corresponding to the tissues being examined. |
+| ANN_CHECKER | If 'yes', then the motif discovery is carried out with the annotation step, otherwise the annotation and associated analyses are skipped.|  |
+
+Please make sure to not enter any spaces and do not use quotes in the configuration file. 
+
+
 ## preparations
+The script *preparations.sh* is called as follows:
+
+```
+./preparations.sh
+```
+
+This script creates configuration files from the WP3 output. A configuration file is created for each WP3 run. These configuration files are used to start the motif discovery pipeline for the different conditions (i.e. tissue and cell types) of the different runs.
+Along with this, this script creates all the necessary directories for further analysis, that are expected by the following scripts.
+
 ## run motif discovery pipeline
+### Usage
+The script *run_pipeline.sh* is called as follows:
+
+```
+./run_pipeline.sh
+```
+
+The script starts the motif discovery pipeline for all configuration files found in the *configs* directory within the project directory specified in the configuration file. 
+
+> **Caution**: If you are working via an ssh connection, make sure you start this script in a screen as it may require some time to complete.
+
+### output
+
 ## post-processing
+### check logs
+### renameMotifs
+This script is necessary because the motif discovery pipeline gives the motifs pseudo-names (for example *motif_0*). 
+Since the same pseudo-names can occur in more than one run, it is important for further analysis to rename the motifs unambiguously.
+For the MEME files generated by the motif-finding pipeline, this is done automatically by this script.
+
+The script can be called as follows:
+```
+./renameAllMotifs.sh
+```
+
 ## similarity analysis
+To determine whether one of the motifs found (a very similar motif, respectively) occurs in different tissues or cell types, the scripts *cluster_all.sh* and  *eval_Motif_similarity.py* are provided. 
+### cluster all
+The idea is to cluster all motifs found with a reasonably low threshold (=0.3) using TOBIAS. All clusters found are then classified as the same motif.
+A consensus sequence is calculated for each cluster, which can be used for further analysis. However, a manual verification is recommended before using the consensus sequence.
+
+To perform the clustering, the script is called as follows:
+
+```
+./cluster_all.sh <Clustering_Name> 
+```
+
+The parameter "<Clustering_Name>" is the prefix that the output folder of the clustering will carry. It should therefore be indicative of the output. In the pipeline *run_all.sh*, the specified prefix is "overall".
+
+> **Info:** If you want to vary the threshold you can do so by giving the alternative threshold as a seccond parameter. For mor information, please refer to the [wiki](https://github.com/loosolab/Datenanalyse-2021/wiki/WP5).
+
+### evluate motif similarity
+
+With this step, the results of the clustering can be evaluated by plotting them. 
+To do this, you can call the script as follows:
+```
+./eval_Motif_similarity.py --runs_dir <PATH/TO/RUNS> --motifs <motif_comparison_clusters.yml> --out <FILENAME_prefix>
+```
+ 
+The script produces various diagrams to visualise the occurrence of similar motifs in different tissues and cell types. 
+It also saves the names of the found motifs together with their cluster, cell type and tissue in a CSV-file.
+The script also has a number of optional parameters that are not listed here. A particularly interesting parameter for analyses could be `--cutoff`, which reduces the data to the clusters that have at least the specified number of motifs. For more information on the parameters, please refer to the wiki or the manual of the script (`--help` flag).
+
+If you want to run this script on its own, please activate the plotting environment beforehand:
+```
+conda activate plotting
+```
+
+All outputs of this script will be written into the directory called 'similarity'.
+
+### Output
+
 ## Gene Ontology analysis
 
 # List of Parameters
+## run_all.sh
+| parameter | input | required | description| default | 
+|--|--|--|--|--|
+## cluster_all.sh
+| parameter | input | required | description| default | 
+|--|--|--|--|--|
+## eval_motif_similarity.sh
+| parameter | input | required | description| default | 
+|--|--|--|--|--|
 
-# Output
-
+## Output 
+### Structure
+### Description of directories
