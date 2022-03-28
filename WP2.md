@@ -1,5 +1,5 @@
 # About WP2
-WP2 is using [SnapATAC](https://github.com/r3fang/SnapATAC) for several preprocessing steps of the raw snATAC-seq .fastq files like barcode filtering, bin filtering, clustering and peak calling of each cluster. It's also possible to annotate cell types of each cluster using [Uropa](https://github.com/loosolab/UROPA), [Panglao DB](https://panglaodb.se) and the created peak files. Please note that the cell type annotation script is still experimental.
+WP2 is using [SnapATAC](https://github.com/r3fang/SnapATAC) for several preprocessing steps of the raw snATAC-seq .fastq files like barcode filtering, bin filtering, clustering and peak calling of each cluster. It's also possible to annotate cell types of each cluster using [UROPA](https://github.com/loosolab/UROPA), [Panglao DB](https://panglaodb.se) and the created peak files. Please note that the cell type annotation script is still experimental.
 # Workflow
 This chapter will give a short overview over the workflow in our work package. In the scripts section is a detailed description of each script.
 The processing can be done manually. We provide a docker Image that automates the processes and is described at the end of this page.
@@ -261,7 +261,52 @@ write.table(peaks.df,file = "peaks.combined.bed",append=FALSE,
               row.names = FALSE, col.names = FALSE, qmethod = c("escape", "double"),
               fileEncoding = "")
 ```
-...
+
 ## Cell  type annotation
-...
+### Preparations
+What you need: 
+* .narrowPeak files which were created by [SnapATAC](https://github.com/r3fang/SnapATAC)
+* working [UROPA](https://github.com/loosolab/UROPA) conda environment
+* the [parsed PangaoDB file](wp2/cell_type_annotation/CTI/panglao_markers)
+* the provided [cell type annotation script](wp2/cell_type_annotation/cell_type_annotation.py)
+* .gtf file
+
+Download and unpack the [Cell type annotation folder](https://github.com/loosolab/Datenanalyse-2021/tree/wp2/wp2/cell_type_annotation) of this repo. After that create a new folder inside the **CTI** folder (for example "sample"). Inside the sample folder create two new folders: "annot" and "npeaks"
+
+### Annotating .narrowPeak files with UROPA
+Now, copy the .narrowPeak files into the npeaks folder. Parse all .narrowPeaks files like this:
+```console
+gawk -i inplace '{print substr($1, 3, length($1) - 3)"\t"$2"\t"$3"\t"$7}' *narrowPeak
+```
+
+For example, if you want to filter the X, Y and M chromosome, you can run the following commands:
+```console
+gawk -i inplace '!/chrM/' *narrowPeak
+gawk -i inplace '!/chrX/' *narrowPeak
+gawk -i inplace '!/chrY/' *narrowPeak
+```
+
+Activate your UROPA conda environment and run the following shell script one level above the created folders to annotate all parsed .narrowPeak files (be sure to add your path to the .gtf file!):
+```console
+#!/bin/bash
+for FILE in npeaks/* ;
+do
+  uropa -g >path to your .gtf file< -b "$FILE" -o /annot
+done
+cd /annot
+rm *json *allhits* *finalhits.txt
+gawk -F "\t" -i inplace '{print $1"\t"$2"\t"$3"\t"$22}' *finalhits.bed
+```
+
+### Perfoming cell type annotation
+Simply run the python script as follows to annotate the clusters:
+```console
+python3 cell_type_annotation.py sample liver
+```
+In this case the sample "sample" is being annotated with cell types which appear in the liver. 
+
+To add connective tissue run the script like this:
+```console
+python3 cell_type_annotation.py sample liver True
+```
 # Dockerized version of scripts and workflow
