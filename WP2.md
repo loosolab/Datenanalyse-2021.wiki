@@ -303,6 +303,13 @@ write.table(peaks.df,file = "peaks.combined.bed",append=FALSE,
               fileEncoding = "")
 ```
 
+# create .bed files for WP6 from .narrowPeak files
+
+The SCRIPTLINKTODO will create .bed files which contain the open regions in the format "CHR START STOP" for all .narrowPeak files in a folder.
+```console
+.narrowpeaks_to_bed.py "PATH_TO_NARRORPEAK_FOLDER/"
+```
+
 ## Cell  type annotation
 ### Preparations
 Requirements:
