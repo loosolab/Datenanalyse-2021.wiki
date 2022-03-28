@@ -3,7 +3,12 @@ WP2 is using [SnapATAC](https://github.com/r3fang/SnapATAC) for several preproce
 # Workflow
 ![WP2_Workflow drawio (5)](https://user-images.githubusercontent.com/65766169/160383577-639d66ee-af0a-4bf5-922b-183c92b1ec94.png)
 
+### Create .bam and .snap file
+The first step in our workpackage workflow is the creation of a .bam and .snap file from fastq files.
+This fastq files are the results from an atac sequencing. The fastq files we used in our project can be found in http://renlab.sdsc.edu/kai/data/fastq/
+Beside these files TODO GENEFILES are needed.
 
+The fasta-to-snap.sh script will create the files based on [SnapTools](https://github.com/r3fang/SnapTools)
 
 # Scripts
 ## SnapTools
