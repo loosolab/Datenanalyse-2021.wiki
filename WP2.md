@@ -14,6 +14,8 @@ The [fasta-to-snap.sh](https://github.com/loosolab/Datenanalyse-2021/blob/wp2/wp
 
 Workpackage 3 needs a different format in the .bam file so with the [parsebam.py](https://github.com/loosolab/Datenanalyse-2021/blob/wp2/wp2/parsebam.py) the format can be parsed.
 
+### Create a cluster assignment table and narrowPeak files with SnapATAC
+
 # Scripts
 ## SnapTools
 ...
@@ -21,3 +23,4 @@ Workpackage 3 needs a different format in the .bam file so with the [parsebam.py
 ...
 ## Cell  type annotation
 ...
+# Dockerized version of scripts and workflow
