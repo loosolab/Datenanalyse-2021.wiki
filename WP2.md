@@ -25,7 +25,19 @@ The cluster assignment table and narrowPeak files are created with [ preprocessi
 
 # Scripts
 ## SnapTools
-...
+To create .bam and .snap files we use a script based on [SnapTools](https://github.com/r3fang/SnapTools).
+[SnapTools](https://github.com/r3fang/SnapTools)and all requirements need to be installed.
+The genome.fa file needs to be indexed as explained in the tutorial from [SnapTools](https://github.com/r3fang/SnapTools)
+
+```console
+.fasta-to-snap.sh \
+     --fasta1="PATH" \
+     --fasta2="PATH" \
+     --refgenome="PATH" \
+     --refname="GENOMENAME" \
+     --chrom-sizes="PATH" \
+     --cores=NUMCORES
+```
 ## SnapATAC
 The next lines explain the usage of the [preprocessing_WP2.R script](wp2/preprocessing_WP2.R). This script is based on [this tutorial](https://github.com/r3fang/SnapATAC/blob/master/examples/10X_brain_5k/README.md) of SnapATAC.
 
