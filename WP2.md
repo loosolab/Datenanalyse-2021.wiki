@@ -86,8 +86,56 @@ plot(log_cov, promoter_ratio, cex=0.5, col="grey", xlab="log(count(bins))", ylab
 dev.off()
 ```
 barcodes.png show the promoter ratio and bin coverage of all cells:
+![barcodes](https://user-images.githubusercontent.com/79805670/160449280-4515ad54-36d5-42a2-aed6-83ed9fc07920.png)
 
+Choose the cutoffs to filter barcodes:
+```R
+idx = which(promoter_ratio > 0.3 & promoter_ratio < 0.6 & log_cov > 2.5)
+x.sp = x.sp[idx,]
+```
 
+Bin filtering will be done by overlapping blacklist- or unwanted chromosome regions. Finally bins with a low coverage will also be filtered:
+```R
+# bin filtering
+black_list = read.table(blacklist_regions)
+black_list.gr = GRanges(
+  black_list[,1], 
+  IRanges(black_list[,2], black_list[,3])
+)
+idy = queryHits(findOverlaps(x.sp@feature, black_list.gr))
+if(length(idy) > 0){x.sp = x.sp[,-idy, mat="bmat"]}
+x.sp
+
+# remove unwanted chromosomes
+chr.exclude = seqlevels(x.sp@feature)[grep("random|chrM|chrX|chrY", seqlevels(x.sp@feature))]
+idy = grep(paste(chr.exclude, collapse="|"), x.sp@feature)
+if(length(idy) > 0){x.sp = x.sp[,-idy, mat="bmat"]}
+x.sp
+
+# calc log10(bin coverage)
+bin.cov = log10(Matrix::colSums(x.sp@bmat)+1)
+
+# plot histogram of bin coverage
+png(filename="hist.png", width=6, height=4, units="in", res=300)
+hist(
+  bin.cov[bin.cov > 0], 
+  xlab="log10(bin cov)", 
+  main="log10(bin Cov)", 
+  col="lightblue", 
+  xlim=c(0, 5)
+)
+dev.off()
+
+# filter bins with low coverage
+bin.cutoff = quantile(bin.cov[bin.cov > 0], 0.95)
+idy = which(bin.cov <= bin.cutoff & bin.cov > 0)
+x.sp = x.sp[, idy, mat="bmat"];
+x.sp
+```
+
+```R
+
+```
 ```R
 
 ```
