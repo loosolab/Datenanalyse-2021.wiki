@@ -8,6 +8,7 @@ The processing can be done manually. We provide a docker Image that automates th
 
 Since the other work packages are based on our data the output files should be arranged in the following folder structure.
 
+![folderstructure drawio](https://user-images.githubusercontent.com/65766169/160464556-3024644d-faa1-4d8e-829e-e932de602688.png)
 
 ### Create .bam and .snap file
 The first step in our work package workflow is the creation of a .bam and .snap file from fastq files.
