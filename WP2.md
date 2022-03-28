@@ -264,29 +264,29 @@ write.table(peaks.df,file = "peaks.combined.bed",append=FALSE,
 
 ## Cell  type annotation
 ### Preparations
-What you need: 
+Requirements:
 * .narrowPeak files which were created by [SnapATAC](https://github.com/r3fang/SnapATAC)
 * working [UROPA](https://github.com/loosolab/UROPA) conda environment
 * the [parsed PangaoDB file](wp2/cell_type_annotation/CTI/panglao_markers)
 * the provided [cell type annotation script](wp2/cell_type_annotation/cell_type_annotation.py)
 * .gtf file
 
-Download and unpack the [Cell type annotation folder](https://github.com/loosolab/Datenanalyse-2021/tree/wp2/wp2/cell_type_annotation) of this repo. After that create a new folder inside the **CTI** folder (for example "sample"). Inside the sample folder create two new folders: "annot" and "npeaks"
+Download and unpack the [Cell type annotation folder](https://github.com/loosolab/Datenanalyse-2021/tree/wp2/wp2/cell_type_annotation) of this repo. After that create a new folder inside the **CTI** folder (for example "sample"). Inside the sample folder create two new folders: "annot" and "npeaks". Finally copy the .narrowPeak files into the npeaks folder.
 
 ### Annotating .narrowPeak files with UROPA
-Now, copy the .narrowPeak files into the npeaks folder. Parse all .narrowPeaks files like this:
+Parsing of all .narrowPeaks files:
 ```console
 gawk -i inplace '{print substr($1, 3, length($1) - 3)"\t"$2"\t"$3"\t"$7}' *narrowPeak
 ```
 
-For example, if you want to filter the X, Y and M chromosome, you can run the following commands:
+For example, to filter the X, Y and M chromosome, run the following commands:
 ```console
 gawk -i inplace '!/chrM/' *narrowPeak
 gawk -i inplace '!/chrX/' *narrowPeak
 gawk -i inplace '!/chrY/' *narrowPeak
 ```
 
-Activate your UROPA conda environment and run the following shell script one level above the created folders to annotate all parsed .narrowPeak files (be sure to add your path to the .gtf file!):
+Activate the UROPA conda environment and run the following shell script inside the **sample** folder to annotate all parsed .narrowPeak files (be sure to add your path to the .gtf file!):
 ```console
 #!/bin/bash
 for FILE in npeaks/* ;
@@ -309,4 +309,37 @@ To add connective tissue run the script like this:
 ```console
 python3 cell_type_annotation.py sample liver True
 ```
+
+### Output
+**annotations.txt:**
+```console
+3	Hepatocytes
+7	Hepatocytes
+2	Kupffer cells
+1	Adipocytes
+8	Adipocyte progenitor cells
+6	Hepatocytes
+5	Cholangiocytes
+4	Hepatocytes
+```
+This files shows potential cell types with the highest scores for each cluster which could be annotated. 
+
+**cluster_X.txt:**
+```console
+Hepatocytes	20	8	444	13
+Hepatoblasts	8	3	71	8
+Cholangiocytes	6	2	176	16
+Adipocytes	0	2	369	4
+Fibroblasts	0	1	564	6
+Hepatic stellate cells	0	1	158	5
+Stromal cells	0	1	106	6
+```
+For each cluster a .txt file is created wich shows a more detailled insight of the calculation. These files can be found in the **ranks** folder. The first column shows a potential cell type, the second the overall score, the third the count of matched marker genes, the fourth the overall marker genes of this cell type and the last one shows the UI (Ubiquitousness Index). The higher the UI the more specific the corresponding genes could be.
+The overall score is calculated like this:
+```python
+score = round(sum(ranks) * ub_score * count / gene_count
+``` 
+ub_score represents the mean of all UIs of matched genes, count and gene_count are equivalent to the second and third column and
+ranks is a list auf all peak values of matched genes.
+
 # Dockerized version of scripts and workflow
