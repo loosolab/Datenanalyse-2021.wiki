@@ -14,4 +14,4 @@ The [SCSA](https://github.com/bioinfo-ibms-pumc/SCSA) script is used to assign c
 ### Preprocessing with snATAC-prepro pipeline
 This part was skipped due to unevitable errors which originates from a combination of the given data and parameters in the pipeline.
 
-In principle, this part aligns the fasta files, derives the open chromatin regions and assignes them to each barcode.
+In principle, this part aligns the fasta files, derives the open chromatin regions and assignes them to each barcode, which results in .h5ad files.
