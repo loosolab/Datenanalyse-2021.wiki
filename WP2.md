@@ -331,7 +331,6 @@ Hepatoblasts	8	3	71	8
 Cholangiocytes	6	2	176	16
 Adipocytes	0	2	369	4
 Fibroblasts	0	1	564	6
-Hepatic stellate cells	0	1	158	5
 Stromal cells	0	1	106	6
 ```
 For each cluster a .txt file is created wich shows a more detailled insight of the calculation. These files can be found in the **ranks** folder. The first column shows a potential cell type, the second the overall score, the third the count of matched marker genes, the fourth the overall marker genes of this cell type and the last one shows the UI (Ubiquitousness Index). The higher the UI the more specific the corresponding genes could be.
