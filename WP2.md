@@ -324,7 +324,7 @@ python3 cell_type_annotation.py sample liver True
 ```
 This files shows potential cell types with the highest scores for each cluster which could be annotated. 
 
-**cluster_X.txt:**
+**cluster_6.txt:**
 ```console
 Hepatocytes	20	8	444	13
 Hepatoblasts	8	3	71	8
