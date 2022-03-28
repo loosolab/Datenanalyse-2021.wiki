@@ -39,8 +39,10 @@ Clustering
 The clustering script produces a seperate .bam file for each cluster in the assignment table from WP2. It also generates a "snakemakeIn.txt" text file containing the paths and names of the newly created cluster .bam files for later use in the Snakemake pipeline.
 
 Running the clustering script:
+```bash
 ./cluster.py -b input/sample_sorted.bam -t input/cluster_assignment_table.tsv -o clusterBams/
-The parameters the script needs are the .bam file (-b), the .tsv file (-t) and the desired output path (-o).
+```
+The parameters the script expects are the .bam file (-b), the .tsv file (-t) and the desired output path (-o).
 
 TOBIAS snakemake pipeline
 -------------------------
