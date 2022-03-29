@@ -83,7 +83,7 @@ The script starts the motif discovery pipeline for all configuration files found
 
 > **Caution**: If you are working via an ssh connection, make sure you start this script in a screen as it may require some time to complete.
 
-### output
+### Output
 `run_pipeline.sh` fills the runs directory with the following structure: 
 ```runs
    |-Tissue1
