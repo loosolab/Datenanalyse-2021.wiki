@@ -215,7 +215,7 @@ If you want to run this script on its own, please activate the plotting environm
 conda activate plotting
 ```
 
-The script produces various diagrams to visualise the occurrence of similar motifs in different tissues and cell types. The script also has a number of optional parameters that are listed [below](#list-of-parameters). A particularly interesting parameter for analyses could be `--cutoff`, which reduces the data to the clusters that have at least the specified number of motifs. The default cutoff is 2.
+The script produces various diagrams to visualise the occurrence of similar motifs in different tissues and cell types. The script also has a number of optional parameters that are listed [above](#list-of-parameters). A particularly interesting parameter for analyses could be `--cutoff`, which reduces the data to the clusters that have at least the specified number of motifs. The default cutoff is 2.
 
 Furthermore, the script saves the names of the found motifs together with their cluster, cell type and tissue in a CSV-file. Two of these CSV files are created. One with all the information of *motif_comparison_clusters.yml* and one with only the reduced data. If the `--annotation-dir` flag is set, the default names of the cell types (e.g. "cluster1") will be replaced with the cell type names suggested by WP2.  
 
