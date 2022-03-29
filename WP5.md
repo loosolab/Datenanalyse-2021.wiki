@@ -16,6 +16,34 @@ This work package depends crucially on 2 other tools.
 Thus, these must be installed before the pipeline can be used. 
 To ensure complete automation, the corresponding environments with the respective names ("TOBIAS_ENV" and "snakemake") must be available. Furthermore, an environment for plotting (name = "plotting") should be created. A suitable YAML file is supplied for this.
 
+# List of Parameters
+
+## run_all.sh
+| flag| required | description|
+|--|:--:|--|
+|--check-logs | no | After the motif discovery pipeline is finished the script *check_logs.sh* will be executed|
+| -c | no | Short for `--check-logs` |
+
+## cluster_all.sh
+In this script the parameters are directly passed to the script and have no associated flag. Therefore, they are identified by ther position in the script call. 
+| parameter positon | input | required | description| default | 
+|:--:|:--:|:--:|--|:--:|
+|1| string | yes| Prefix for the clustering output | |
+|2| float | no| Alternative threshold for the clustering |0.3|
+
+
+## eval_motif_similarity.sh
+| parameter | input | required | description| default | 
+|--|:--:|:--:|--|:--:|
+|--help |  | no | Show help message and exit | |
+|-h |  | no | Short for `--help` | |
+|--runs-dir | Path | yes | Path to directory where the motif discovery runs are stored | |
+|--motifs | File | yes | *motif_comparison_clusters.yml* in the output directory of the motif clustering with TOBIAS (output of *cluster_all.sh*). | |
+|--out | string | yes | Prefix of how the output files should be named. | |
+|--annotation-dir | Path | no | Path to where the preproceesed original data lies. Given directory should contain an annotation.txt in a subdirectory as described by WP2. If this flag is set, the cell types will be renaimed according to the found annotation file. | |
+ |--cutoff | integer| no| Minimum number of motifs within a cluster for the cluster to appear in the analysis. | 2|
+ |--jitter | - | no | If this flag is set, an additional dot-plot with jitter activated wil be produced. | | 
+
 # Overview of the workflow
 ![workflow_non_transparent](https://user-images.githubusercontent.com/93283707/160496509-acbb19da-efdb-481c-bec9-88fc2e53e227.png)
 
@@ -275,31 +303,3 @@ The script calculates which known TFs are correlated the most with the new motif
 The new motifs are also compared across tissues and cell types. The aim is to identify identical motifs on the one hand and correlated motifs on the other. In addition, the aim is to identify motif-specific genes.
 
 > **Caution**: If you are working via an ssh connection, make sure you start this script in a screen as it may require some time to complete.
-
-# List of Parameters
-
-## run_all.sh
-| flag| required | description|
-|--|:--:|--|
-|--check-logs | no | After the motif discovery pipeline is finished the script *check_logs.sh* will be executed|
-| -c | no | Short for `--check-logs` |
-
-## cluster_all.sh
-In this script the parameters are directly passed to the script and have no associated flag. Therefore, they are identified by ther position in the script call. 
-| parameter positon | input | required | description| default | 
-|:--:|:--:|:--:|--|:--:|
-|1| string | yes| Prefix for the clustering output | |
-|2| float | no| Alternative threshold for the clustering |0.3|
-
-
-## eval_motif_similarity.sh
-| parameter | input | required | description| default | 
-|--|:--:|:--:|--|:--:|
-|--help |  | no | Show help message and exit | |
-|-h |  | no | Short for `--help` | |
-|--runs-dir | Path | yes | Path to directory where the motif discovery runs are stored | |
-|--motifs | File | yes | *motif_comparison_clusters.yml* in the output directory of the motif clustering with TOBIAS (output of *cluster_all.sh*). | |
-|--out | string | yes | Prefix of how the output files should be named. | |
-|--annotation-dir | Path | no | Path to where the preproceesed original data lies. Given directory should contain an annotation.txt in a subdirectory as described by WP2. If this flag is set, the cell types will be renaimed according to the found annotation file. | |
- |--cutoff | integer| no| Minimum number of motifs within a cluster for the cluster to appear in the analysis. | 2|
- |--jitter | - | no | If this flag is set, an additional dot-plot with jitter activated wil be produced. | | 
