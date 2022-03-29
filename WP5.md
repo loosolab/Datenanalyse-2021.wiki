@@ -449,16 +449,42 @@ The step *compare_gene_sets.py* creates seven CSV files and seven plots. These o
 
 ##### CSVs
 ###### compare_1k_2k
+Here a CSV file is generated, which has the following structure:
 
+| | tissue | cell_type | motif | number_of_genes_2k | number_of_genes_1k | difference_number_of_genes | difference_in_percent[%] |
+|--|--|--|--|--|--|--|--|
+| 0 | tissue_name | cell_type_name| motif_name | counter_2k | counter_1k | difference | difference % |
+|...|...|...|...|...|...|...|...|
 
 ###### identify_special_genes
+Here a CSV file is generated, which has the following structure:
 
+| | tissue | cell_type | motif | number_of_genes_2k_all | number_of_genes_1k_all | difference_number_of_genes | gene_2k | counter_gene_2k | gene_1k | counter_gene_1k |
+|--|--|--|--|--|--|--|--|--|--|--|
+| 0 | tissue_name | cell_type_name| motif_name | counter_2k_all | counter_1k_all | difference | genes_2k | counter_genes_2k | gene_1k | counter_genes_1k |
+|...|...|...|...|...|...|...|...|...|...|...|
+
+It also creates a reduced table with the same structure (filtered by "counter_gene_2k").
 
 ###### correlation_to_TF
+Here a CSV file is generated, which has the following structure:
 
+| | tissue | cell_type | motif | number_of_genes_2k | tissue_TF | cell_type_TF | TF | number_of_genes_TF_2k | number_of_matching_genes |  similarity%] |
+|--|--|--|--|--|--|--|--|--|--|--|
+| 0 | tissue_name | cell_type_name| motif_name | counter_genes_motif | tissue_name_TF | cell_type_name_TF | TF_name | counter_genes_TF | counter_matching_genes | similarity % |
+|...|...|...|...|...|...|...|...|...|...|...|
+
+It also creates a reduced table with the same structure (filtered by "similarity[%]").
 
 ###### correlation_to_motif
+Here a CSV file is generated, which has the following structure:
 
+| | tissue | cell_type | motif | number_of_genes_2k | tissue_other_motif | cell_type_other_motif | other_motif | number_of_genes_other_motif_2k | number_of_matching_genes |  similarity%] |
+|--|--|--|--|--|--|--|--|--|--|--|
+| 0 | tissue_name | cell_type_name| motif_name | counter_genes_motif | tissue_name_other_motif | cell_type_name_other_motif | other_motif_name | counter_genes_TF | counter_matching_genes | similarity % |
+|...|...|...|...|...|...|...|...|...|...|...|
+
+It also creates a reduced table with the same structure (filtered by "similarity[%]").
 
 ##### Bar Plots
 ###### compare_1k_2k
