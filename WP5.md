@@ -292,10 +292,37 @@ The following graphic is a dedicated representation and is intended to show the 
 For the following analyses, the information "gene" is especially important.
 
 ### Generate gene sets
-In order to evaluate the annotation of the motifs, it is first necessary to collect the information about which genes belong to the motif.
-The script provided here collects this information from the **allhits.txt* of the different motifs. From this, txt files are created for each individual motif on the one hand and txt files for each cell type on the other hand. The files of the cell types contain all associated motifs (not just one motif, as is the case in the txt files of the individual motifs).
+After the motif-discovery pipeline with annotation step has been successfully run, the obtained datasets can be further analyzed.
+To further analyze the newly discovered motifs and the known transcription factors (TFs), it is necessary to check in the data which genes can be assigned to the respective motifs or transcription factors.
+For this purpose, the following scheme is generally followed:
 
-The script *generate_gene_sets.sh* is called as follows:
+```
+1. set filters for distance to genes (= 1000 and 2000 base pairs).
+2. get information from the respective files
+> Motifs: **allhits.txt* files of the motifs produced by the motif-discovery pipeline.
+> TFs: **overview.txt* files of the TFs produced by WP3 (TFBS).
+```
+
+For each motif and transcription factor, 4 txt files are generated in the following format:
+
+```
+*_1k.txt
+*_1k_all.txt
+*_2k.txt
+*_2k_all.txt
+```
+
+In the files containing "1k" in the name, the genes associated with the motif/TF are assigned up to 1000 base pairs apart. On the other hand, in the files that contain "2k" in the name, all genes that have up to 2000 base pairs distance from the Motif/TF will be assigned.
+The files that contain "all" in the name contain all genes, even those that have been annotated multiple times. The other files (without "all") contain each gene only once. General overview:
+
+```
+"1k" = up to 1000 base pairs distance to gene
+"2k" = Up to 2000 base pairs distance to gene
+"all" = All genes, also multiple occurring, are included
+without "all" = All genes occur only once
+```
+
+The files of the motifs are produced by the following script call:
 
 ```
 ./generate_gene_sets.sh
@@ -303,13 +330,30 @@ The script *generate_gene_sets.sh* is called as follows:
 
 > **Caution**: If you are working via an ssh connection, make sure you start this script in a screen as it may require some time to complete.
 
-#### output (CSVs)
+The naming scheme looks like this:
 
-### 8. Generate gene sets for transcription factors
-In order to evaluate the annotation of the motifs, it is also necessary to collect information about which genes belong to the known TFs.
-The script provided here collects this information per tissue from the **overview.txt* of the different TFs (from the WP3 output data) and creates txt files for all tissues (all associated TFs are stored in this file).
+```
+motif_1k.txt
+motif_1k_all.txt
+motif_2k.txt
+motif_2k_all.txt
+```
 
-The script *generate_gene_sets_TFs.sh* is called as follows:
+These files are then stored in the "runs/tissue/cell_type/annotation/gene_sets_motifs" folder.
+
+The script just mentioned will also generate 4 more files with the same structure per cell type. The difference is that the name of the files, the location and the saved information is different. The names of the files look like this:
+
+```
+tissue_cell_type_1k.txt
+tissue_cell_type_1k_all.txt
+tissue_cell_type_2k.txt
+tissue_cell_type_2k_all.txt
+```
+
+The location of the files is "runs/tissue/cell_type/annotation".
+The saved information differs in that all motifs of a cell type are saved here.
+
+The files of the TFs are produced by the following script call:
 
 ```
 ./generate_gene_sets_TFs.sh
@@ -317,7 +361,22 @@ The script *generate_gene_sets_TFs.sh* is called as follows:
 
 > **Caution**: If you are working via an ssh connection, make sure you start this script in a screen as it may require some time to complete.
 
-#### output(CSVs)
+The naming scheme looks like this:
+
+```
+tissue_TFs_1k.txt
+tissue_TFs_1k_all.txt
+tissue_TFs_2k.txt
+tissue_TFs_2k_all.txt
+```
+
+These files are then stored in the runs/tissue folder per tissue. This is because the TFs have been identified per tissue.
+
+
+> **Caution**: If you are working via an ssh connection, make sure you start this script in a screen as it may require some time to complete.
+
+#### output (txts)
+
 
 ### 9. Compare the gene sets
 In order to compare the gene sets of the motifs and TFs, this script performs some analyses.
