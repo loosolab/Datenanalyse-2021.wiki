@@ -69,6 +69,7 @@ K00168:263:H7WNNBBXY:7:1227:9110:46188	77	*	0	0	*	*	0	0	GTCCCTGTCCCTCACAGCCTCACC
 ## SnapATAC
 The next lines explain the usage of the [preprocessing_WP2.R script](wp2/preprocessing_WP2.R). This script is based on [this tutorial](https://github.com/r3fang/SnapATAC/blob/master/examples/10X_brain_5k/README.md) of SnapATAC.
 
+### Preparations
 The following libraries are required:
 ```R
 library(GenomicRanges)  
@@ -84,6 +85,7 @@ blacklist_regions = "path" # path to blacklist file
 gtf.gr = rtracklayer::import("path") # path to .gtf file
 ```
 
+### Load snap object and add bin matrix
 Next, create a folder for the analysis and load a .snap file which has been created with SnapTools before:
 ```R
 # load .snap file
@@ -111,6 +113,7 @@ x.sp = makeBinary(x.sp, mat="bmat")
 x.sp
 ```
 
+### Barcode filtering
 The next lines will perform the barcode filtering.
 ```R
 # barcode filtering
@@ -135,6 +138,7 @@ idx = which(promoter_ratio > 0.3 & promoter_ratio < 0.6 & log_cov > 2.5)
 x.sp = x.sp[idx,]
 ```
 
+# Bin filtering
 Bin filtering will be done by overlapping blacklist- or unwanted chromosome regions. Finally bins with a low coverage will also be filtered:
 ```R
 # bin filtering
@@ -153,20 +157,6 @@ idy = grep(paste(chr.exclude, collapse="|"), x.sp@feature)
 if(length(idy) > 0){x.sp = x.sp[,-idy, mat="bmat"]}
 x.sp
 
-# calc log10(bin coverage)
-bin.cov = log10(Matrix::colSums(x.sp@bmat)+1)
-
-# plot histogram of bin coverage
-png(filename="hist.png", width=6, height=4, units="in", res=300)
-hist(
-  bin.cov[bin.cov > 0], 
-  xlab="log10(bin cov)", 
-  main="log10(bin Cov)", 
-  col="lightblue", 
-  xlim=c(0, 5)
-)
-dev.off()
-
 # filter bins with low coverage
 bin.cutoff = quantile(bin.cov[bin.cov > 0], 0.95)
 idy = which(bin.cov <= bin.cutoff & bin.cov > 0)
@@ -174,6 +164,7 @@ x.sp = x.sp[, idy, mat="bmat"];
 x.sp
 ```
 
+### Dimensional reduction
 Dimensional reduction and clustering begins with performing diffusion maps on the bin matrix and showing the first 25 pairs of eigenvectors:
 ```R
 x.sp = runDiffusionMaps(
@@ -200,12 +191,12 @@ dev.off()
 ```
 ![vectors](https://user-images.githubusercontent.com/79805670/160450795-125d2e29-45ba-495a-9e20-4368cabb85ac.png)
 
-The first pair which looks like a "blob" will be selected:
+The [SnapATAC Tutorial](https://github.com/r3fang/SnapATAC/blob/master/examples/10X_brain_5k/README.md#pc_select) uses an adhoc method by selecting the first pair which looks like a "blob". We achieved good results by picking 15 instead when handling snap objects with ~10.000 to 20.000 cells.
 ```R
-v_pair = 4
+v_pair = 15
 ```
 
-Now dimensional reduction will be continued with the firt 4 eigenvectors:
+Now dimensional reduction will be continued with the first 15 eigenvectors:
 ```R
 x.sp = runKNN(
   obj=x.sp,
@@ -224,7 +215,11 @@ x.sp=runCluster(
 )
 
 x.sp@metaData$cluster = x.sp@cluster
+```
 
+### t-sne clustering and cluster assignment table
+The following steps create a t-sne plot and the cluster assignment table, which contains the barcodes and the corresponding cluster numbers:
+```R
 # calculate t-sne
 x.sp = runViz(
   obj=x.sp, 
@@ -263,6 +258,7 @@ ca_table = do.call(rbind, Map(data.frame, cell_name=x.sp@barcode, cluster=x.sp@c
 write.table(ca_table,"cluster_assignment_table.txt", sep = "\t", quote = FALSE, row.names = FALSE)
 ```
 
+### Peak calling
 For peak calling a new folder is being created:
 ```R
 dir.create(file.path(getwd(), "peaks"))
@@ -359,7 +355,7 @@ python3 cell_type_annotation.py sample liver True
 ```
 
 ### Output
-**annotations.txt:**
+**annotation.txt:**
 ```console
 3	Hepatocytes
 7	Hepatocytes
@@ -387,6 +383,6 @@ The overall score is calculated like this:
 score = round(sum(ranks) * ub_score * count / gene_count
 ``` 
 ub_score represents the mean of all UIs of matched genes, count and gene_count are equivalent to the second and third column and
-ranks is a list auf all peak values of matched genes.
+ranks is a list of the top 5 peak values of matched genes.
 
 # Dockerized version of scripts and workflow
