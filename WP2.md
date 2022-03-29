@@ -13,9 +13,9 @@ Since the other work packages are based on our data the output files should be a
 ### Create .bam and .snap file
 The first step in our work package workflow is the creation of a .bam and .snap file from fastq files.
 This fastq files are the results from an atac sequencing. The fastq files we used in our project can be found in http://renlab.sdsc.edu/kai/data/fastq/
-Beside these files TODO GENEFILES are needed.
+Beside these files an indexed genome.fa and a matching chrom.sizes are needed.
 
-The [fasta-to-snap.sh](https://github.com/loosolab/Datenanalyse-2021/tree/main/wp2/fasta-to-snap.sh) script will create the files based on [SnapTools](https://github.com/r3fang/SnapTools)
+The [fasta-to-snap.sh](https://github.com/loosolab/Datenanalyse-2021/tree/main/wp2/fasta-to-snap.sh) script will create the files based on [SnapTools](https://github.com/r3fang/SnapTools).
 
 Workpackage 3 needs a different format in the .bam file so with the [parsebam.py](https://github.com/loosolab/Datenanalyse-2021/tree/main/wp2/parsebam.py) the format can be parsed.
 
@@ -47,7 +47,7 @@ The genome.fa file needs to be indexed as explained in the tutorial from [SnapTo
 
 The .bam format from [SnapTools](https://github.com/r3fang/SnapTools) needs to be parsed for WP3.
 The Barcode will be added in the Tags section.
-The SCRIPTLINKTODO using [Pysam](https://github.com/pysam-developers/pysam) will create the right format:
+The [python script](https://github.com/loosolab/Datenanalyse-2021/blob/main/wp2/parsebam.py) using [Pysam](https://github.com/pysam-developers/pysam) will create the right format:
 
 ```console
 .parsebam.py "PATH/BAMFILE.bam"
