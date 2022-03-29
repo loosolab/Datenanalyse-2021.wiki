@@ -138,7 +138,7 @@ idx = which(promoter_ratio > 0.3 & promoter_ratio < 0.6 & log_cov > 2.5)
 x.sp = x.sp[idx,]
 ```
 
-# Bin filtering
+### Bin filtering
 Bin filtering will be done by overlapping blacklist- or unwanted chromosome regions. Finally bins with a low coverage will also be filtered:
 ```R
 # bin filtering
@@ -299,7 +299,7 @@ write.table(peaks.df,file = "peaks.combined.bed",append=FALSE,
               fileEncoding = "")
 ```
 
-# create .bed files for WP6 from .narrowPeak files
+## Create .bed files for WP6 from .narrowPeak files
 
 The SCRIPTLINKTODO will create .bed files which contain the open regions in the format "CHR START STOP" for all .narrowPeak files in a folder.
 ```console
