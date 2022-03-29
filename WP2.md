@@ -67,7 +67,7 @@ K00168:263:H7WNNBBXY:7:1227:9110:46188	77	*	0	0	*	*	0	0	GTCCCTGTCCCTCACAGCCTCACC
 ```
 
 ## SnapATAC
-The next lines explain the usage of the [preprocessing_WP2.R script](wp2/preprocessing_WP2.R). This script is based on [this tutorial](https://github.com/r3fang/SnapATAC/blob/master/examples/10X_brain_5k/README.md) of SnapATAC.
+The next lines explain the usage of the [preprocessing_WP2.R script](https://github.com/loosolab/Datenanalyse-2021/tree/main/wp2/preprocessing_WP2.R). This script is based on [this tutorial](https://github.com/r3fang/SnapATAC/blob/master/examples/10X_brain_5k/README.md) of SnapATAC.
 
 ### Preparations
 The following libraries are required:
@@ -79,7 +79,8 @@ library(ggplot2)
 library(rtracklayer)
 ```
 
-We provide a [blacklist file](wp2/hg38-blacklist.v2_parsed.bed) for specific regions of the hg38 genome. Add the paths of the blacklist file and the corresponding [gtf file](http://ftp.ensembl.org/pub/release-104/gtf/homo_sapiens/):
+We assume that your working directory is called "preprocessing".
+We provide a [blacklist file](https://github.com/loosolab/Datenanalyse-2021/tree/main/wp2/hg38-blacklist.v2_parsed.bed) for specific regions of the hg38 genome. Add the paths of the blacklist file and the corresponding [gtf file](http://ftp.ensembl.org/pub/release-104/gtf/homo_sapiens/):
 ```R
 blacklist_regions = "path" # path to blacklist file
 gtf.gr = rtracklayer::import("path") # path to .gtf file
@@ -88,12 +89,11 @@ gtf.gr = rtracklayer::import("path") # path to .gtf file
 ### Load snap object and add bin matrix
 Next, create a folder for the analysis and load a .snap file which has been created with SnapTools before:
 ```R
-# load .snap file
 s_file="path" # path to .snap file
 sample_name = "sample" # sample name (folder name)
 
 # set/getwd and create folder
-setwd("/home/rstudio/workspaces/stud3/rstudio_workspace/Datenanalyse_2/Datenanalyse-2021")
+setwd("preprocessing")
 dir.create(file.path(getwd(), sample_name))
 setwd(file.path(getwd(), sample_name))
 
@@ -107,7 +107,6 @@ x.sp
 
 After loading the .snap file to a snap object, add the bin matrix:
 ```R
-# add bin matrix
 x.sp = addBmatToSnap(x.sp, bin.size=5000, num.cores=6)
 x.sp = makeBinary(x.sp, mat="bmat")
 x.sp
@@ -116,7 +115,7 @@ x.sp
 ### Barcode filtering
 The next lines will perform the barcode filtering.
 ```R
-# barcode filtering
+# load genes of .gtf file
 gene.gr = gtf.gr[gtf.gr$type == "gene"]
 # extract promoter region for each gene
 promoter.gr = reduce(promoters(gene.gr, upstream=2000, downstream=0))
@@ -141,7 +140,7 @@ x.sp = x.sp[idx,]
 ### Bin filtering
 Bin filtering will be done by overlapping blacklist- or unwanted chromosome regions. Finally bins with a low coverage will also be filtered:
 ```R
-# bin filtering
+# remove blacklist regions
 black_list = read.table(blacklist_regions)
 black_list.gr = GRanges(
   black_list[,1], 
@@ -220,7 +219,6 @@ x.sp@metaData$cluster = x.sp@cluster
 ### t-sne clustering and cluster assignment table
 The following steps create a t-sne plot and the cluster assignment table, which contains the barcodes and the corresponding cluster numbers:
 ```R
-# calculate t-sne
 x.sp = runViz(
   obj=x.sp, 
   tmp.folder=tempdir(),
@@ -311,11 +309,11 @@ The SCRIPTLINKTODO will create .bed files which contain the open regions in the 
 Requirements:
 * .narrowPeak files which were created by [SnapATAC](https://github.com/r3fang/SnapATAC)
 * working [UROPA](https://github.com/loosolab/UROPA) conda environment
-* the [parsed PangaoDB file](wp2/cell_type_annotation/CTI/panglao_markers)
-* the provided [cell type annotation script](wp2/cell_type_annotation/cell_type_annotation.py)
+* the [parsed PangaoDB file](https://github.com/loosolab/Datenanalyse-2021/tree/main/wp2/cell_type_annotation/CTI/panglao_markers)
+* the provided [cell type annotation script](https://github.com/loosolab/Datenanalyse-2021/tree/main/wp2/cell_type_annotation/cell_type_annotation.py)
 * .gtf file
 
-Download and unpack the [Cell type annotation folder](https://github.com/loosolab/Datenanalyse-2021/tree/wp2/wp2/cell_type_annotation) of this repo. After that create a new folder inside the **CTI** folder (for example "sample"). Inside the sample folder create two new folders: "annot" and "npeaks". Finally copy the .narrowPeak files into the npeaks folder.
+Download and unpack the [Cell type annotation folder](https://github.com/loosolab/Datenanalyse-2021/tree/main/wp2/cell_type_annotation) of this repo. After that create a new folder inside the **CTI** folder (for example "sample"). Inside the sample folder create two new folders: "annot" and "npeaks". Finally copy the .narrowPeak files into the npeaks folder.
 
 ### Annotating .narrowPeak files with UROPA
 Parsing of all .narrowPeaks files:
@@ -377,7 +375,8 @@ Adipocytes	0	2	369	4
 Fibroblasts	0	1	564	6
 Stromal cells	0	1	106	6
 ```
-For each cluster a .txt file is created wich shows a more detailled insight of the calculation. These files can be found in the **ranks** folder. The first column shows a potential cell type, the second the overall score, the third the count of matched marker genes, the fourth the overall marker genes of this cell type and the last one shows the UI (Ubiquitousness Index). The higher the UI the more specific the corresponding genes could be.
+For each cluster a .txt file is created wich shows a more detailled insight of the calculation. These files can be found in the **ranks** folder. The first column shows a potential cell type, the second the overall score, the third the count of matched marker genes, the fourth the overall marker genes of this cell type and the last one shows the UI (Ubiquitousness Index). The higher the UI the more specific the corresponding genes should be.
+
 The overall score is calculated like this:
 ```python
 score = round(sum(ranks) * ub_score * count / gene_count
