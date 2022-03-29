@@ -469,7 +469,7 @@ It also creates a reduced table with the same structure (filtered by "counter_ge
 ###### correlation_to_TF
 Here a CSV file is generated, which has the following structure:
 
-| | tissue | cell_type | motif | number_of_genes_2k | tissue_TF | cell_type_TF | TF | number_of_genes_TF_2k | number_of_matching_genes |  similarity%] |
+| | tissue | cell_type | motif | number_of_genes_2k | tissue_TF | cell_type_TF | TF | number_of_genes_TF_2k | number_of_matching_genes |  similarity[%] |
 |--|--|--|--|--|--|--|--|--|--|--|
 | 0 | tissue_name | cell_type_name| motif_name | counter_genes_motif | tissue_name_TF | cell_type_name_TF | TF_name | counter_genes_TF | counter_matching_genes | similarity % |
 |...|...|...|...|...|...|...|...|...|...|...|
@@ -479,7 +479,7 @@ It also creates a reduced table with the same structure (filtered by "similarity
 ###### correlation_to_motif
 Here a CSV file is generated, which has the following structure:
 
-| | tissue | cell_type | motif | number_of_genes_2k | tissue_other_motif | cell_type_other_motif | other_motif | number_of_genes_other_motif_2k | number_of_matching_genes |  similarity%] |
+| | tissue | cell_type | motif | number_of_genes_2k | tissue_other_motif | cell_type_other_motif | other_motif | number_of_genes_other_motif_2k | number_of_matching_genes |  similarity[%] |
 |--|--|--|--|--|--|--|--|--|--|--|
 | 0 | tissue_name | cell_type_name| motif_name | counter_genes_motif | tissue_name_other_motif | cell_type_name_other_motif | other_motif_name | counter_genes_TF | counter_matching_genes | similarity % |
 |...|...|...|...|...|...|...|...|...|...|...|
@@ -488,12 +488,25 @@ It also creates a reduced table with the same structure (filtered by "similarity
 
 ##### Bar Plots
 ###### compare_1k_2k
+Tissues
+![all_tissues](https://user-images.githubusercontent.com/85103035/160627927-1e2bcbe5-4d98-422c-81da-8c7de185f269.png)
 
+Cell Types
+![all_cell_types](https://user-images.githubusercontent.com/85103035/160627954-00af408a-06c7-4e01-9895-287dbfcafe63.png)
 
 ###### identify_special_genes
+Tissues
+![all_tissues](https://user-images.githubusercontent.com/85103035/160628123-4b3267e5-817e-4618-b932-c6bbf4baf9c0.png)
 
+Cell Types
+![all_cell_types](https://user-images.githubusercontent.com/85103035/160628148-a051f154-2e40-4f00-97b0-b4a8b0aeb568.png)
+
+Motifs
+![all_motifs](https://user-images.githubusercontent.com/85103035/160628176-a92dcc7d-d3ce-4362-92b3-c9be86c99b02.png)
 
 ###### correlation_to_TF
-
+![all_TFs](https://user-images.githubusercontent.com/85103035/160628214-8d2908c3-69fa-46dd-b475-bc19f1a2e1e0.png)
 
 ###### correlation_to_motif
+![all_motifs](https://user-images.githubusercontent.com/85103035/160628303-fcd4df2d-f97d-4408-bdbd-2c6ca6fb9dfe.png)
+
