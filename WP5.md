@@ -81,6 +81,7 @@ Before you start the pipeline (or the individual scripts), it is important to ad
 
 Please make sure to not enter any spaces and do not use quotes in the configuration file. 
 
+> Caution: Please make sure that the file is not saved in a Windows format/editor, as the Windows *carriage return* will cause the scripts to not work properly when run individually. In *run_all.sh* the file is reformatted to avoid this error.
 
 ## preparations
 The script *preparations.sh* is called as follows:
@@ -98,7 +99,7 @@ The created directories are on the lowest lever (in the specified project direct
 * similarity (for the similarity analysis)
 
 The *configs* directory is used to store the newly created configuration files.
-The script also adds the required subdirectories for the tissues and cell types to the *run* folder (compare [below](#run-motif-discovery-pipeline) ). 
+The script also adds the required subdirectories for the tissues and cell types to the *run* folder (compare [below](#run-motif-discovery-pipeline)). 
 ## run motif discovery pipeline
 ### Usage
 The script *run_pipeline.sh* is called as follows:
