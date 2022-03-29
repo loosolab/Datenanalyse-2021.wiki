@@ -327,7 +327,7 @@ gawk -i inplace '!/chrX/' *narrowPeak
 gawk -i inplace '!/chrY/' *narrowPeak
 ```
 
-Activate the UROPA conda environment and run the following shell script inside the **sample** folder to annotate all parsed .narrowPeak files (be sure to add your path to the .gtf file!):
+Activate the [UROPA](https://github.com/loosolab/UROPA#conda-package-manager) conda environment and run the following shell script inside the **sample** folder to annotate all parsed .narrowPeak files (be sure to add your path to the .gtf file!):
 ```console
 #!/bin/bash
 for FILE in npeaks/* ;
@@ -365,7 +365,7 @@ python3 cell_type_annotation.py sample liver True
 5	Cholangiocytes
 4	Hepatocytes
 ```
-This files shows potential cell types with the highest scores for each cluster which could be annotated. 
+These files show potential cell types with the highest scores for each cluster which could be annotated. 
 
 **cluster_6.txt:**
 ```console
@@ -376,7 +376,7 @@ Adipocytes	0	2	369	4
 Fibroblasts	0	1	564	6
 Stromal cells	0	1	106	6
 ```
-For each cluster a .txt file is created wich shows a more detailled insight of the calculation. These files can be found in the **ranks** folder. The first column shows a potential cell type, the second the overall score, the third the count of matched marker genes, the fourth the overall marker genes of this cell type and the last one shows the UI (Ubiquitousness Index). The higher the UI the more specific the corresponding genes should be.
+For each cluster a .txt file is created which shows a more detailed insight of the calculation. These files can be found in the **ranks** folder. The first column shows a potential cell type, the second the overall score, the third the count of matched marker genes, the fourth the overall marker genes of this cell type and the last one shows the UI (Ubiquitousness Index). The higher the UI the more specific the corresponding genes should be.
 
 The overall score is calculated like this:
 ```python
@@ -386,13 +386,13 @@ ub_score represents the mean of all UIs of matched genes, count and gene_count a
 ranks is a list of the top 5 peak values of matched genes.
 
 # Dockerized version of scripts and workflow
-The Dockerfile can be used to install an image that contains all libraries, dependencies and scripts.
+The dockerfile can be used to install an image that contains all libraries, dependencies and scripts.
 
-The following code will install the Image:
+The following code will install the image:
 ```console
 docker build /path/Datenanalyse-2021/WP2/docker/ -t wp2_workflow:wp2_workflow
 ```
-This image will process our workflow for all fastq files in a given path.
+This image will process our workflow for all .fastq files in a given path.
 
 -v mounts the docker file system to a given volume.
 
