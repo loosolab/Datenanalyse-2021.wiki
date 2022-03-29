@@ -416,11 +416,26 @@ To compare the data of the txt files produced in the previous step the following
 
 The goal of the script is to perform the following 4 analyses:
 
-
+```
+1. compare_1k_2k
+2. identify_special_genes
+3. correlation_to_TF
+4. correlation_to_motif
+```
 
 The script calculates which known TFs are correlated the most with the new motifs (= new TFs). 
 The new motifs are also compared across tissues and cell types. The aim is to identify identical motifs on the one hand and correlated motifs on the other. In addition, the aim is to identify motif-specific genes.
 
+#### compare_1k_2k
+
+
+#### identify_special_genes
+
+
+#### correlation_to_TF
+
+
+#### correlation_to_motif
 
 
 #### output
