@@ -12,12 +12,12 @@ Since the other work packages are based on our data the output files should be a
 
 ### Create .bam and .snap file
 The first step in our work package workflow is the creation of a .bam and .snap file from fastq files.
-This fastq files are the results from an atac sequencing. The fastq files we used in our project can be found in http://renlab.sdsc.edu/kai/data/fastq/
+This fastq files are the results from an ATAC sequencing. The fastq files we used in our project can be found in http://renlab.sdsc.edu/kai/data/fastq/
 Beside these files an indexed genome.fa and a matching chrom.sizes are needed.
 
 The [fasta-to-snap.sh](https://github.com/loosolab/Datenanalyse-2021/tree/main/wp2/fasta-to-snap.sh) script will create the files based on [SnapTools](https://github.com/r3fang/SnapTools).
 
-Workpackage 3 needs a different format in the .bam file so with the [parsebam.py](https://github.com/loosolab/Datenanalyse-2021/tree/main/wp2/parsebam.py) the format can be parsed.
+Work package 3 needs a different format in the .bam file so with the [parsebam.py](https://github.com/loosolab/Datenanalyse-2021/tree/main/wp2/parsebam.py) the format can be parsed.
 
 ### Create a cluster assignment table and narrowPeak files with SnapATAC
 
@@ -29,7 +29,7 @@ Requirements:
 * .fastq files Tissue.R1.fastq.gz and tissue.R2.fastq.gz
 * bwa installed as aligner
 * genome.fa file matching the tissue genome
-* chrom.sizes file matching the geome 
+* chrom.sizes file matching the genome 
 
 To create .bam and .snap files we use a script based on [SnapTools](https://github.com/r3fang/SnapTools).
 [SnapTools](https://github.com/r3fang/SnapTools) and all requirements need to be installed.
@@ -299,7 +299,7 @@ write.table(peaks.df,file = "peaks.combined.bed",append=FALSE,
 
 ## Create .bed files for WP6 from .narrowPeak files
 
-The SCRIPTLINKTODO will create .bed files which contain the open regions in the format "CHR START STOP" for all .narrowPeak files in a folder.
+The [python script](https://github.com/loosolab/Datenanalyse-2021/blob/main/wp2/narrowpeaks_to_bed.py) will create .bed files which contain the open regions in the format "CHR START STOP" for all .narrowPeak files in a folder.
 ```console
 .narrowpeaks_to_bed.py "PATH_TO_NARROWPEAK_FOLDER/"
 ```
