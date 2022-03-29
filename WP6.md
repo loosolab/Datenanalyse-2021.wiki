@@ -84,8 +84,7 @@ Furthermore 37% of WP1´s, 30 % of WP2´s and 26 % of WP3`s investigated cluster
 There could be serveral reasons:
 1. The clustering of WP1/2 could have faults. This would explain, why we can not find any only appearing TF-pairs in WP1. They do a different clustering than WP2.  
 2. We are filtering very strictly. Due to this filtering many TF-pairs are filtered out. If we would allow TF-pairs to occur not only in one cluster of a tissue, but in two, three or more, we could probably find some more interesting TF-pairs. Especially for tissues with a celltype that has more than one cluster this could lead to new results. Another approach could be to vary the thresholds.
-3. There just no TF co-occurrences that are only occurring in one cluster of a tissue.
-4. Our approach is not good.  
+3. There are just no TF co-occurrences that are only occurring in one cluster of a tissue.  
 ...
 
   
