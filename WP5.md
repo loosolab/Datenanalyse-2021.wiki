@@ -154,7 +154,13 @@ The script *check_logs.sh* is called as follows:
 ./check_logs.sh
 ```
 
-The script checks the *log files* of the analysed tissues and their corresponding cell types to see if the pipeline runs were successful (including the annotation runs). It produces a file called 'check_logs.txt' which has the following structure:
+The script checks the *log files* of the analysed tissues and their corresponding cell types to see if the pipeline runs were successful (including the annotation runs). To allow multiple analysis, a date is added to the file name in the following format:
+
+```
+DT = date.month.year_hour:minute:second
+```
+
+It produces a file called 'check_DT_logs.txt' which has the following structure:
 
 ```
 tissue	  cell_type	log_files	errors	annotation	
@@ -265,9 +271,27 @@ The plot is saved with the suffix '_jitter_Dotplot.html'
 
 ## Gene Ontology analysis
 ### Biology behind data (human)
+The data provided by the used GTF-File (homo_sapiens.104.mainChr.gtf) provides the following information that is biologically relevant:
+
+```
+start_codon
+stop_codon
+CDS
+gene
+transcript
+three_prime_utr
+five_prime_utr
+exon
+Selenocysteine
+```
+
+The following graphic is a dedicated representation and is intended to show the interrelationship of the above components at the biological level:
+
 ![biology_features](https://user-images.githubusercontent.com/85103035/153726727-48eb65c7-2c5e-442d-8081-d08c222206e5.png)
 
-### 7. Generate gene sets
+For the following analyses, the information "gene" is especially important.
+
+### Generate gene sets
 In order to evaluate the annotation of the motifs, it is first necessary to collect the information about which genes belong to the motif.
 The script provided here collects this information from the **allhits.txt* of the different motifs. From this, txt files are created for each individual motif on the one hand and txt files for each cell type on the other hand. The files of the cell types contain all associated motifs (not just one motif, as is the case in the txt files of the individual motifs).
 
