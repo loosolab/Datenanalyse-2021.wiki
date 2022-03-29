@@ -406,20 +406,27 @@ gene3
 ```
 
 ### Compare the gene sets
-In order to compare the gene sets of the motifs and TFs, this script performs some analyses.
-
-The script *compare_gene_sets.py* is called as follows:
+To compare the data of the txt files produced in the previous step the following script *compare_gene_sets.py* is called:
 
 ```
 ./compare_gene_sets.py
 ```
 
+> **Caution**: If you are working via an ssh connection, make sure you start this script in a screen as it may require some time to complete.
+
+The goal of the script is to perform the following 4 analyses:
+
+
+
 The script calculates which known TFs are correlated the most with the new motifs (= new TFs). 
 The new motifs are also compared across tissues and cell types. The aim is to identify identical motifs on the one hand and correlated motifs on the other. In addition, the aim is to identify motif-specific genes.
 
-> **Caution**: If you are working via an ssh connection, make sure you start this script in a screen as it may require some time to complete.
+
 
 #### output
+The step *compare_gene_sets.py* creates seven CSV files and seven plots. These outputs are briefly explained here.
+
+> **Info:** All plots are generated with [plotly](https://plotly.com/python/) as HTML and must be opened in a browser. This has the advantage that the diagrams are interactive and thus offer another dimension to the analysis.
 
 ##### CSVs
 
