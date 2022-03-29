@@ -40,7 +40,7 @@ In this script the parameters are directly passed to the script and have no asso
  |--jitter | - | no | If this flag is set, an additional dot-plot with jitter activated wil be produced. | | 
 
 # Overview of the workflow
-![workflow_non_transparent](https://user-images.githubusercontent.com/93283707/160496509-acbb19da-efdb-481c-bec9-88fc2e53e227.png)
+![workflow_transparent](https://user-images.githubusercontent.com/93283707/160601390-f87fd197-4ceb-4c92-a0d9-eaad2b47d075.png)
 
 This work package consists of several scripts that can be executed individually or as a cascading pipeline.
 
@@ -95,6 +95,8 @@ The created directories are on the lowest lever (in the specified project direct
 
 The *configs* directory is used to store the newly created configuration files.
 The script also adds the required subdirectories for the tissues and cell types to the *run* folder (compare [below](#run-motif-discovery-pipeline)). 
+
+
 ## run motif discovery pipeline
 ### Usage
 The script *run_pipeline.sh* is called as follows:
