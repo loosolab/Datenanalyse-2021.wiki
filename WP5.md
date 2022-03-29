@@ -179,19 +179,63 @@ To do this, you can call the script as follows:
 ```
 ./eval_Motif_similarity.py --runs_dir <PATH/TO/RUNS> --motifs <motif_comparison_clusters.yml> --out <FILENAME_prefix>
 ```
- 
-The script produces various diagrams to visualise the occurrence of similar motifs in different tissues and cell types. 
-It also saves the names of the found motifs together with their cluster, cell type and tissue in a CSV-file.
-The script also has a number of optional parameters that are listed [below](#list-of-parameters). A particularly interesting parameter for analyses could be `--cutoff`, which reduces the data to the clusters that have at least the specified number of motifs.
 
 If you want to run this script on its own, please activate the plotting environment beforehand:
+
 ```
 conda activate plotting
 ```
 
+The script produces various diagrams to visualise the occurrence of similar motifs in different tissues and cell types. The script also has a number of optional parameters that are listed [below](#list-of-parameters). A particularly interesting parameter for analyses could be `--cutoff`, which reduces the data to the clusters that have at least the specified number of motifs. The default cutoff is 2.
+
+Furthermore, the script saves the names of the found motifs together with their cluster, cell type and tissue in a CSV-file. Two of these CSV files are created. One with all the information of *motif_comparison_clusters.yml* and one with only the reduced data. If the `--annotation-dir` flag is set, the default names of the cell types (e.g. "cluster1") will be replaced with the cell type names suggested by WP2.  
+
 All outputs of this script will be written into the directory called 'similarity'.
 
 ### Output
+The step *evluate motif similarity* creates two CSV files and three plots. An additional fourth plot can be created if the parameter `--jitter` is set. These outputs are briefly explained here.
+
+> **Info:** All plots are generated with [plotly](https://plotly.com/python/) as HTML and must be opened in a browser. This has the advantage that the diagrams are interactive and thus offer another dimension to the analysis.
+
+#### CSVs
+For the CSV files the store a table with the following structure:
+
+| | motif_name | Cluster | Tissue | Cell_type |
+|--|--|--|--|--|
+| 0 | Tissue1_cellTypeCluster3_1 | Cluster_1 | Tissue | cellTypeCluster3_1 | 
+|...|...|...|...|...|
+
+Two of these CSV files are created. One with all the information of *motif_comparison_clusters.yml* and one with only the reduced data. If the `--annotation-dir` flag is set, the default names of the cell types (e.g. "cluster1", "cellTypeCluster3_1" in above example) will be replaced with the cell type names suggested by WP2. With the replaced names the above example would look like this:
+
+| | motif_name | Cluster | Tissue | Cell_type |
+|--|--|--|--|--|
+| 0 | Tissue1_cellTypeCluster3_1 | Cluster_1 | Tissue | CellTypeName | 
+|...|...|...|...|...|
+
+#### Bar plots
+Two bar plots are created. In both plots each bar stands for one motif-cluster found with the *cluster all* step. One plot is colored according to the tissue the motifs in each cluster belong to. The other is colored according to the cell type the motifs in each cluster belong to
+##### Tissue
+![03_c3_bar_T](https://user-images.githubusercontent.com/93283707/160575627-22e624c0-637f-4d6d-896a-62b6f7248d95.png)
+This plot is saved with the suffix '_bar_Tis.html'
+
+##### Cell type
+![03_c3_bar_CT](https://user-images.githubusercontent.com/93283707/160575696-8fe26120-5dd4-4c33-accb-f9e1cbe0873c.png)
+This plot is saved with the suffix '_bar_CT.html'
+
+#### Bubble plot
+In the bubble plot, the x-axis stands for the cell type and the y-axis for the tissues. The colouring indicates to which cluster a motif belongs. Each bubble thus represents motifs of a cluster found in the respective tissue-cell type combination. The size of the bubble indicates how many motifs of the respective cluster were found at this location.
+
+![03_c3_bubble_](https://user-images.githubusercontent.com/93283707/160576980-0da41637-22e0-471b-ad66-814fd3ebcb99.png)
+
+The plot is saved with the suffix '_Bubble.html'.
+
+#### Jitter plot
+When analysing many clusters, it is possible that the bubbles in the bubble plot overlap. Therefore, it may be desirable to have an additional plot in which it is made more visible which clusters were found in a certain combination. For this purpose, one can use the flag `--jitter`, which leads to the creation of an additional plot. In this plot, the points at the same location are 'jittered' so that it is possible to see which points overlap. Another advantage of the jitter plot is that the tooltip shows the exact motif for each point.
+
+![03_c3_jitter](https://user-images.githubusercontent.com/93283707/160578224-1317bd73-bb22-4627-a664-d6d44ed44caa.png)
+
+The plot is saved with the suffix '_jitter_Dotplot.html'
+
 
 ## Gene Ontology analysis
 ### 7. Generate gene sets
