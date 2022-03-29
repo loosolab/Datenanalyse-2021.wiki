@@ -24,7 +24,7 @@ Click here for more information to the [example Run](https://github.com/loosolab
 
 ### Biological Analysis
 This code is found in the script `Biological_approaches.R`. The research questions are answered as well as a cicero connection plot is created. 
-Click here for more information to the [biological Analysis](https://github.com/loosolab/Datenanalyse-2021/blob/wp4/wp4/Example%20Case/Example%20Run.md). 
+Click here for more information to the [biological Analysis](https://github.com/loosolab/Datenanalyse-2021/blob/4a6321f815b998b0220bbfb91923626c332a3f69/wp4/Example%20Case/Biological%20Approaches%20of%20Cicero.md). 
 
 ***
 # Introduction 
