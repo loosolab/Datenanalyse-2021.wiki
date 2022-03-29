@@ -39,7 +39,7 @@ If you want to activate the step ["check logs"](#check-logs) after the motif dis
 The individual steps of the pipeline are described in the following sections.
 
 ## Global variables
-Before you start the pipeline (or the individual scripts), it is important to adjust the configuration file with the global variables. To do this, please open global_vars.cnf and adjust the 7 specified variables.
+Before you start the pipeline (or the individual scripts), it is important to adjust the configuration file with the global variables. To do this, please open *global_vars.cnf* and adjust the 7 specified variables.
 
 | Variable | Meaning | Comment |
 | ---------|---------|---------|
@@ -146,9 +146,9 @@ Please ***note*** that the changes are only applied to the *motifs.meme* file in
 
 ## similarity analysis
 To determine whether one of the motifs found (a very similar motif, respectively) occurs in different tissues or cell types, the scripts *cluster_all.sh* and  *eval_Motif_similarity.py* are provided. 
+
 ### cluster all
-The idea is to cluster all motifs found with a reasonably low threshold (=0.3) using TOBIAS. All clusters found are then classified as the same motif.
-A consensus sequence is calculated for each cluster, which can be used for further analysis. However, a manual verification is recommended before using the consensus sequence.
+The idea here is to cluster all motifs found with a reasonably low threshold (=0.3) using TOBIAS. All clusters found are then classified as the same motif. A consensus sequence is calculated for each cluster, which can be used for further analysis. However, a manual verification is recommended before using the consensus sequence.
 
 To perform the clustering, the script is called as follows:
 
@@ -158,19 +158,22 @@ To perform the clustering, the script is called as follows:
 
 The parameter "<Clustering_Name>" is the prefix that the output folder of the clustering will carry. It should therefore be indicative of the output. In the pipeline *run_all.sh*, the specified prefix is "overall".
 
-> **Info:** If you want to vary the threshold you can do so by giving the alternative threshold as a seccond parameter. For mor information, please refer to the [wiki](https://github.com/loosolab/Datenanalyse-2021/wiki/WP5).
+> **Info:** If you want to vary the threshold you can do so by giving the alternative threshold as a seccond parameter ( see [parameter list](#list-of-parameters) ).
+
+The script produces a folder with the name `<Clustering_Name>_Cluster` holding the results of the TOBIAS clustering. Aditionally, it produces a MEME-file containing all motifs called `<Clustering_Name>_<Date-Time>.meme`. Both outputs are wiritten directly into the project directory specified in *global_vars.cnf*.
 
 ### evluate motif similarity
 
 With this step, the results of the clustering can be evaluated by plotting them. 
 To do this, you can call the script as follows:
+
 ```
 ./eval_Motif_similarity.py --runs_dir <PATH/TO/RUNS> --motifs <motif_comparison_clusters.yml> --out <FILENAME_prefix>
 ```
  
 The script produces various diagrams to visualise the occurrence of similar motifs in different tissues and cell types. 
 It also saves the names of the found motifs together with their cluster, cell type and tissue in a CSV-file.
-The script also has a number of optional parameters that are not listed here. A particularly interesting parameter for analyses could be `--cutoff`, which reduces the data to the clusters that have at least the specified number of motifs. For more information on the parameters, please refer to the wiki or the manual of the script (`--help` flag).
+The script also has a number of optional parameters that are listed [below](#list-of-parameters). A particularly interesting parameter for analyses could be `--cutoff`, which reduces the data to the clusters that have at least the specified number of motifs.
 
 If you want to run this script on its own, please activate the plotting environment beforehand:
 ```
@@ -219,6 +222,7 @@ The script calculates which known TFs are correlated the most with the new motif
 The new motifs are also compared across tissues and cell types. The aim is to identify identical motifs on the one hand and correlated motifs on the other. In addition, the aim is to identify motif-specific genes.
 
 > **Caution**: If you are working via an ssh connection, make sure you start this script in a screen as it may require some time to complete.
+
 # List of Parameters
 
 ## run_all.sh
@@ -241,7 +245,7 @@ In this script the parameters are directly passed to the script and have no asso
 |--help |  | no | Show help message and exit | |
 |-h |  | no | Short for `--help` | |
 |--runs-dir | Path | yes | Path to directory where the motif discovery runs are stored | |
-|--motifs | File | yes |Output of the motif clustering with TOBIAS| |
+|--motifs | File | yes | *motif_comparison_clusters.yml* in the output directory of the motif clustering with TOBIAS (output of *cluster_all.sh*). | |
 |--out | string | yes | Prefix of how the output files should be named. | |
 |--annotation-dir | Path | no | Path to where the preproceesed original data lies. Given directory should contain an annotation.txt in a subdirectory as described by WP2. If this flag is set, the cell types will be renaimed according to the found annotation file. | |
  |--cutoff | integer| no| Minimum number of motifs within a cluster for the cluster to appear in the analysis. | 2|
