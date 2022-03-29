@@ -301,6 +301,9 @@ For this purpose, the following scheme is generally followed:
 2. get information from the respective files
 > Motifs: **allhits.txt* files of the motifs produced by the motif-discovery pipeline.
 > TFs: **overview.txt* files of the TFs produced by WP3 (TFBS).
+3. filter the files
+4. sort the data
+5. save the data
 ```
 
 For each motif and transcription factor, 4 txt files are generated in the following format:
@@ -376,9 +379,33 @@ These files are then stored in the runs/tissue folder per tissue. This is becaus
 > **Caution**: If you are working via an ssh connection, make sure you start this script in a screen as it may require some time to complete.
 
 #### output (txts)
+The generated txt files have the following basic structure:
 
+```
+#motif/TF_1k/2k
+gene1
+gene2
+gene3
+...
+```
 
-### 9. Compare the gene sets
+For the cell type and TF files, a blank line is inserted after each motif/TF and then the next motif/TF is appended according to the same scheme:
+
+```
+#motif_1/TF_1_1k/2k
+gene1
+gene2
+gene3
+...
+
+#motif_2/TF_2_1k/2k
+gene1
+gene2
+gene3
+...
+```
+
+### Compare the gene sets
 In order to compare the gene sets of the motifs and TFs, this script performs some analyses.
 
 The script *compare_gene_sets.py* is called as follows:
