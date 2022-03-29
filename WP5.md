@@ -222,11 +222,27 @@ The new motifs are also compared across tissues and cell types. The aim is to id
 # List of Parameters
 
 ## run_all.sh
-| parameter | input | required | description| default | 
-|--|--|--|--|--|
+| flag| required | description|
+|--|:--:|--|
+|--check-logs | no | After the motif discovery pipeline is finished the script *check_logs.sh* will be executed|
+| -c | no | Short for `--check-logs` |
+
 ## cluster_all.sh
-| parameter | input | required | description| default | 
-|--|--|--|--|--|
+In this script the parameters are directly passed to the script and have no associated flag. Therefore, they are identified by ther position in the script call. 
+| parameter positon | input | required | description| default | 
+|:--:|:--:|:--:|--|:--:|
+|1| string | yes| Prefix for the clustering output | |
+|2| float | no| Alternative threshold for the clustering |0.3|
+
+
 ## eval_motif_similarity.sh
 | parameter | input | required | description| default | 
-|--|--|--|--|--|
+|--|:--:|:--:|--|:--:|
+|--help |  | no | Show help message and exit | |
+|-h |  | no | Short for `--help` | |
+|--runs-dir | Path | yes | Path to directory where the motif discovery runs are stored | |
+|--motifs | File | yes |Output of the motif clustering with TOBIAS| |
+|--out | string | yes | Prefix of how the output files should be named. | |
+|--annotation-dir | Path | no | Path to where the preproceesed original data lies. Given directory should contain an annotation.txt in a subdirectory as described by WP2. If this flag is set, the cell types will be renaimed according to the found annotation file. | |
+ |--cutoff | integer| no| Minimum number of motifs within a cluster for the cluster to appear in the analysis. | 2|
+ |--jitter | - | no | If this flag is set, an additional dot-plot with jitter activated wil be produced. | | 
