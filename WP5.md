@@ -427,16 +427,20 @@ The script calculates which known TFs are correlated the most with the new motif
 The new motifs are also compared across tissues and cell types. The aim is to identify identical motifs on the one hand and correlated motifs on the other. In addition, the aim is to identify motif-specific genes.
 
 #### compare_1k_2k
-
+The goal of this analysis step is to compare the gene sets of the motifs with 1000 and 2000 base pairs apart.
+For this purpose, the files of one motif each (1k and 2k; without "all") are compared.
 
 #### identify_special_genes
-
+The aim of this analysis step is to extract the multiple occurring genes from a gene set of the motifs.
+For this purpose, the files of a motif (1k_all and 2k_all) are compared and the multiple genes of one of the two files are determined.
 
 #### correlation_to_TF
-
+The aim of this is to compare the gene sets of the motifs with the gene sets of the TFs and to identify correlations.
+For this purpose, each motif (2k) is compared with all TFs (2k).
 
 #### correlation_to_motif
-
+The goal of this is to compare the gene sets of the motifs with the gene sets of all other motifs and to identify correlations.
+For this purpose, each motif (2k) is compared with all other motifs (cell_type_2k).
 
 #### output
 The step *compare_gene_sets.py* creates seven CSV files and seven plots. These outputs are briefly explained here.
@@ -444,5 +448,26 @@ The step *compare_gene_sets.py* creates seven CSV files and seven plots. These o
 > **Info:** All plots are generated with [plotly](https://plotly.com/python/) as HTML and must be opened in a browser. This has the advantage that the diagrams are interactive and thus offer another dimension to the analysis.
 
 ##### CSVs
+###### compare_1k_2k
+
+
+###### identify_special_genes
+
+
+###### correlation_to_TF
+
+
+###### correlation_to_motif
+
 
 ##### Bar Plots
+###### compare_1k_2k
+
+
+###### identify_special_genes
+
+
+###### correlation_to_TF
+
+
+###### correlation_to_motif
