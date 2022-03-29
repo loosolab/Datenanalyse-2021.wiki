@@ -2,7 +2,7 @@
 WP2 is using [SnapATAC](https://github.com/r3fang/SnapATAC) for several preprocessing steps of the raw snATAC-seq .fastq files like barcode filtering, bin filtering, clustering and peak calling of each cluster. It's also possible to annotate cell types of each cluster using [UROPA](https://github.com/loosolab/UROPA), [Panglao DB](https://panglaodb.se) and the created peak files. Please note that the cell type annotation script is still experimental.
 # Workflow
 This chapter will give a short overview over the workflow in our work package. In the scripts section is a detailed description of each script.
-The processing can be done manually. We provide a docker Image that automates the processes and is described at the end of this page.
+The processing can be done manually. We provide a docker Image that automates the processes and is described at [the end of this page](https://github.com/loosolab/Datenanalyse-2021/wiki/WP2#dockerized-version-of-scripts-and-workflow).
 
 ![WP2_Workflow drawio (5)](https://user-images.githubusercontent.com/65766169/160383577-639d66ee-af0a-4bf5-922b-183c92b1ec94.png)
 
@@ -386,3 +386,27 @@ ub_score represents the mean of all UIs of matched genes, count and gene_count a
 ranks is a list of the top 5 peak values of matched genes.
 
 # Dockerized version of scripts and workflow
+The Dockerfile can be used to install an Image that contains all librarys, dependencys and script.
+
+The following code will install the Image:
+```console
+docker build /path/Datenanalyse-2021/WP2/docker/ -t wp2_workflow:wp2_workflow
+```
+This image will process our workflow for all fastq files in a given path.
+
+-v mounts the docker file system to a given volume.
+In this example the file system that contains all files is located in "/mnt/workspace_stud/stud3/".
+The others paths given as arguments start after this path.   
+
+```console
+docker run -v /mnt/workspace_stud/stud3/:/mnt/ wp2_workflow:wp2_workflow \# run docker and mount to file system
+     path="WP2_OUTPUT"2 \                                                # working directory for alle scripts and outputs
+     clear=TRUE \                                                        # if True unneccesary files are deleted
+     fastq_path="data/fastq_data/renlab.sdsc.edu/kai/data/fastq/first/" \# path to a folder with fastq files
+     refgenome="WP2_OUTPUT/genome/hg38.fa" \                             # path to a ref genome .fa file
+     chrom_sizes="WP2_OUTPUT/genome/hg38.chrom.sizes" \                  # path to a chrom.sizes file
+     gencode_bed="WP2_OUTPUT/gencode.filtered.bed" \                     # path to gencode.bed file
+     blacklist="WP_OUTPUT/hg38-blacklist.v2_parsed.bed" \                # path to a blacklist file 
+     gtf="WP2_OUTPUT/genome/homo_sapiens.104.mainChr.gtf"                # path to gtf file
+
+```
