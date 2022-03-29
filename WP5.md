@@ -128,7 +128,16 @@ The script *check_logs.sh* is called as follows:
 ./check_logs.sh
 ```
 
-The script checks the *log files* of the analysed tissues and their corresponding cell types to see if the pipeline runs were successful (including the annotation runs). 
+The script checks the *log files* of the analysed tissues and their corresponding cell types to see if the pipeline runs were successful (including the annotation runs). It produces a file called 'check_logs.txt' which has the following structure:
+
+```
+tissue	  cell_type	log_files	errors	annotation	
+Tissue1	  cluster1	   4	         no	no error	
+Tissue1	  cluster10	   4	         no	no error
+...
+Tissue2	  cluster1	   4	         no	no error
+```
+As can be seen, an entry is created for each cell type of each tissue with the information how many log files of the motif discovery pipeline were found, whether errors occurred in the pipeline and whether errors occurred in the annotation function of the pipeline.
 
 ### renameMotifs
 This script is necessary because the motif discovery pipeline gives the motifs pseudo-names (for example *motif_0*). 
