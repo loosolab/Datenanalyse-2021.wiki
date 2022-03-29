@@ -116,10 +116,20 @@ The script starts the motif discovery pipeline for all configuration files found
    |--- [...]
    |- [...]
 ```
-As you can see above, a directory is created for each tissue in the first level. This then contains one directory for each examined cluster. These currently carry the names of the assigned clusters from WP2. In WP2, an assignment of cluster to cell type can be retrieved from a file. Each cell type folder in turn contains a folder for the results of the annatations analysis (which will be filled later) and a folder for the results of the motif discovery pipeline. The folder structure is shown here schematically. For more detailed information on the motif discovery results, please consult the corresponding [project](https://github.com/loosolab/motif-discovery-pipeline).
+As you can see above, a directory is created for each tissue in the first level. This then contains one directory for each examined cluster. These currently carry the names of the assigned clusters from [WP2](https://github.com/loosolab/Datenanalyse-2021/wiki/WP2). In WP2, an assignment of cluster to cell type can be retrieved from a file. Each cell type folder in turn contains a folder for the results of the annatations analysis (which will be filled later) and a folder for the results of the motif discovery pipeline. The folder structure is shown here schematically. For more detailed information on the motif discovery results, please consult the corresponding [project](https://github.com/loosolab/motif-discovery-pipeline).
 
 ## post-processing
 ### check logs
+
+This script is an optional script to get a quick overview if all pipeline runs worked as expected.
+The script *check_logs.sh* is called as follows:
+
+```
+./check_logs.sh
+```
+
+The script checks the *log files* of the analysed tissues and their corresponding cell types to see if the pipeline runs were successful (including the annotation runs). 
+
 ### renameMotifs
 This script is necessary because the motif discovery pipeline gives the motifs pseudo-names (for example *motif_0*). 
 Since the same pseudo-names can occur in more than one run, it is important for further analysis to rename the motifs unambiguously.
@@ -172,8 +182,45 @@ All outputs of this script will be written into the directory called 'similarity
 ### Output
 
 ## Gene Ontology analysis
+### 7. Generate gene sets
+In order to evaluate the annotation of the motifs, it is first necessary to collect the information about which genes belong to the motif.
+The script provided here collects this information from the **allhits.txt* of the different motifs. From this, txt files are created for each individual motif on the one hand and txt files for each cell type on the other hand. The files of the cell types contain all associated motifs (not just one motif, as is the case in the txt files of the individual motifs).
 
+The script *generate_gene_sets.sh* is called as follows:
+
+```
+./generate_gene_sets.sh
+```
+
+> **Caution**: If you are working via an ssh connection, make sure you start this script in a screen as it may require some time to complete.
+
+### 8. Generate gene sets for transcription factors
+In order to evaluate the annotation of the motifs, it is also necessary to collect information about which genes belong to the known TFs.
+The script provided here collects this information per tissue from the **overview.txt* of the different TFs (from the WP3 output data) and creates txt files for all tissues (all associated TFs are stored in this file).
+
+The script *generate_gene_sets_TFs.sh* is called as follows:
+
+```
+./generate_gene_sets_TFs.sh
+```
+
+> **Caution**: If you are working via an ssh connection, make sure you start this script in a screen as it may require some time to complete.
+
+### 9. Compare the gene sets
+In order to compare the gene sets of the motifs and TFs, this script performs some analyses.
+
+The script *compare_gene_sets.py* is called as follows:
+
+```
+./compare_gene_sets.py
+```
+
+The script calculates which known TFs are correlated the most with the new motifs (= new TFs). 
+The new motifs are also compared across tissues and cell types. The aim is to identify identical motifs on the one hand and correlated motifs on the other. In addition, the aim is to identify motif-specific genes.
+
+> **Caution**: If you are working via an ssh connection, make sure you start this script in a screen as it may require some time to complete.
 # List of Parameters
+
 ## run_all.sh
 | parameter | input | required | description| default | 
 |--|--|--|--|--|
