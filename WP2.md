@@ -340,6 +340,8 @@ rm *json *allhits* *finalhits.txt
 gawk -F "\t" -i inplace '{print $1"\t"$2"\t"$3"\t"$22}' *finalhits.bed
 ```
 
+The created .narrowPeak and .bed files should look like the files of the [provided example](https://github.com/loosolab/Datenanalyse-2021/tree/main/wp2/cell_type_annotation/CTI/example).
+
 ### Perfoming cell type annotation
 Simply run the python script as follows to annotate the clusters:
 ```console
