@@ -387,7 +387,7 @@ ub_score represents the mean of all UIs of matched genes, count and gene_count a
 ranks is a list of the top 5 peak values of matched genes.
 
 # Dockerized version of scripts and workflow
-The Dockerfile can be used to install an Image that contains all librarys, dependencys and script.
+The Dockerfile can be used to install an image that contains all libraries, dependencies and scripts.
 
 The following code will install the Image:
 ```console
@@ -396,8 +396,9 @@ docker build /path/Datenanalyse-2021/WP2/docker/ -t wp2_workflow:wp2_workflow
 This image will process our workflow for all fastq files in a given path.
 
 -v mounts the docker file system to a given volume.
+
 In this example the file system that contains all files is located in "/mnt/workspace_stud/stud3/".
-The others paths given as arguments start after this path.   
+The other paths given as arguments start after this path.   
 
 ```console
 docker run -v /mnt/workspace_stud/stud3/:/mnt/ wp2_workflow:wp2_workflow \# run docker and mount to file system
