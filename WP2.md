@@ -1,8 +1,8 @@
 # About WP2
 WP2 is using [SnapATAC](https://github.com/r3fang/SnapATAC) for several preprocessing steps of the raw snATAC-seq .fastq files like barcode filtering, bin filtering, clustering and peak calling of each cluster. It's also possible to annotate cell types of each cluster using [UROPA](https://github.com/loosolab/UROPA), [Panglao DB](https://panglaodb.se) and the created peak files. Please note that the cell type annotation script is still experimental.
 # Workflow
-This chapter will give a short overview over the workflow in our work package. In the scripts section is a detailed description of each script.
-The processing can be done manually. We provide a docker Image that automates the processes and is described at [the end of this page](https://github.com/loosolab/Datenanalyse-2021/wiki/WP2#dockerized-version-of-scripts-and-workflow).
+This chapter will give a short overview of the workflow of our work package. In the scripts section is a detailed description of each script.
+The processing can be done manually. We provide a docker image that automates the processes and is described at [the end of this page](https://github.com/loosolab/Datenanalyse-2021/wiki/WP2#dockerized-version-of-scripts-and-workflow).
 
 ![WP2_Workflow drawio (5)](https://user-images.githubusercontent.com/65766169/160383577-639d66ee-af0a-4bf5-922b-183c92b1ec94.png)
 
@@ -11,22 +11,21 @@ Since the other work packages are based on our data the output files should be a
 ![folderstructure drawio](https://user-images.githubusercontent.com/65766169/160464556-3024644d-faa1-4d8e-829e-e932de602688.png)
 
 ### Create .bam and .snap file
-The first step in our work package workflow is the creation of a .bam and .snap file from fastq files.
-This fastq files are the results from an ATAC sequencing. The fastq files we used in our project can be found in http://renlab.sdsc.edu/kai/data/fastq/
+The first step of our work package workflow is the creation of a .bam and .snap file from the .fastq files.
+This .fastq files are the results of an ATAC sequencing. The .fastq files we used in our project can be found [here](http://renlab.sdsc.edu/kai/data/fastq/).
 Beside these files an indexed genome.fa and a matching chrom.sizes are needed.
 
 The [fasta-to-snap.sh](https://github.com/loosolab/Datenanalyse-2021/tree/main/wp2/fasta-to-snap.sh) script will create the files based on [SnapTools](https://github.com/r3fang/SnapTools).
 
-Work package 3 needs a different format in the .bam file so with the [parsebam.py](https://github.com/loosolab/Datenanalyse-2021/tree/main/wp2/parsebam.py) the format can be parsed.
+Work package 3 needs a different format of the .bam file. Using the [parsebam.py](https://github.com/loosolab/Datenanalyse-2021/tree/main/wp2/parsebam.py) script the format can be parsed.
 
 ### Create a cluster assignment table and narrowPeak files with SnapATAC
-
-The cluster assignment table and narrowPeak files are created with [preprocessing script based on SnapATAC](https://github.com/loosolab/Datenanalyse-2021/tree/main/wp2/preprocessing_WP2.R).
+The cluster assignment table and narrowPeak files are created with the [preprocessing script based on SnapATAC](https://github.com/loosolab/Datenanalyse-2021/tree/main/wp2/preprocessing_WP2.R).
 
 # Scripts
 ## SnapTools
 Requirements:
-* .fastq files Tissue.R1.fastq.gz and tissue.R2.fastq.gz
+* .fastq files tissue.R1.fastq.gz and tissue.R2.fastq.gz
 * bwa installed as aligner
 * genome.fa file matching the tissue genome
 * chrom.sizes file matching the genome 
