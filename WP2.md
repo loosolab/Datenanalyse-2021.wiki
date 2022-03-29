@@ -15,13 +15,13 @@ The first step in our work package workflow is the creation of a .bam and .snap 
 This fastq files are the results from an atac sequencing. The fastq files we used in our project can be found in http://renlab.sdsc.edu/kai/data/fastq/
 Beside these files TODO GENEFILES are needed.
 
-The [fasta-to-snap.sh](https://github.com/loosolab/Datenanalyse-2021/blob/wp2/wp2/fasta-to-snap.sh) script will create the files based on [SnapTools](https://github.com/r3fang/SnapTools)
+The [fasta-to-snap.sh](https://github.com/loosolab/Datenanalyse-2021/tree/main/wp2/fasta-to-snap.sh) script will create the files based on [SnapTools](https://github.com/r3fang/SnapTools)
 
-Workpackage 3 needs a different format in the .bam file so with the [parsebam.py](https://github.com/loosolab/Datenanalyse-2021/blob/wp2/wp2/parsebam.py) the format can be parsed.
+Workpackage 3 needs a different format in the .bam file so with the [parsebam.py](https://github.com/loosolab/Datenanalyse-2021/tree/main/wp2/parsebam.py) the format can be parsed.
 
 ### Create a cluster assignment table and narrowPeak files with SnapATAC
 
-The cluster assignment table and narrowPeak files are created with [ preprocessing script based on SnapATAC](https://github.com/loosolab/Datenanalyse-2021/blob/wp2/wp2/preprocessing_WP2.R).
+The cluster assignment table and narrowPeak files are created with [preprocessing script based on SnapATAC](https://github.com/loosolab/Datenanalyse-2021/tree/main/wp2/preprocessing_WP2.R).
 
 # Scripts
 ## SnapTools
@@ -45,7 +45,7 @@ The genome.fa file needs to be indexed as explained in the tutorial from [SnapTo
      --cores=NUMCORES
 ```
 
-The .bam format from SnapTools needs to be parsed for WP3.
+The .bam format from [SnapTools](https://github.com/r3fang/SnapTools) needs to be parsed for WP3.
 The Barcode will be added in the Tags section.
 The SCRIPTLINKTODO using [Pysam](https://github.com/pysam-developers/pysam) will create the right format:
 
@@ -67,7 +67,7 @@ K00168:263:H7WNNBBXY:7:1227:9110:46188	77	*	0	0	*	*	0	0	GTCCCTGTCCCTCACAGCCTCACC
 ```
 
 ## SnapATAC
-The next lines explain the usage of the [preprocessing_WP2.R script](https://github.com/loosolab/Datenanalyse-2021/tree/main/wp2/preprocessing_WP2.R). This script is based on [this tutorial](https://github.com/r3fang/SnapATAC/blob/master/examples/10X_brain_5k/README.md) of SnapATAC.
+The next lines explain the usage of the [preprocessing_WP2.R script](https://github.com/loosolab/Datenanalyse-2021/tree/main/wp2/preprocessing_WP2.R). This script is based on [this tutorial](https://github.com/r3fang/SnapATAC/blob/master/examples/10X_brain_5k/README.md) of [SnapATAC](https://github.com/r3fang/SnapATAC).
 
 ### Preparations
 The following libraries are required:
@@ -87,7 +87,7 @@ gtf.gr = rtracklayer::import("path") # path to .gtf file
 ```
 
 ### Load snap object and add bin matrix
-Next, create a folder for the analysis and load a .snap file which has been created with SnapTools before:
+Next, create a folder for the analysis and load a .snap file which has been created with [SnapTools](https://github.com/r3fang/SnapTools) before:
 ```R
 s_file="path" # path to .snap file
 sample_name = "sample" # sample name (folder name)
