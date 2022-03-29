@@ -303,6 +303,8 @@ The script *generate_gene_sets.sh* is called as follows:
 
 > **Caution**: If you are working via an ssh connection, make sure you start this script in a screen as it may require some time to complete.
 
+#### output (CSVs)
+
 ### 8. Generate gene sets for transcription factors
 In order to evaluate the annotation of the motifs, it is also necessary to collect information about which genes belong to the known TFs.
 The script provided here collects this information per tissue from the **overview.txt* of the different TFs (from the WP3 output data) and creates txt files for all tissues (all associated TFs are stored in this file).
@@ -314,6 +316,8 @@ The script *generate_gene_sets_TFs.sh* is called as follows:
 ```
 
 > **Caution**: If you are working via an ssh connection, make sure you start this script in a screen as it may require some time to complete.
+
+#### output(CSVs)
 
 ### 9. Compare the gene sets
 In order to compare the gene sets of the motifs and TFs, this script performs some analyses.
@@ -328,3 +332,9 @@ The script calculates which known TFs are correlated the most with the new motif
 The new motifs are also compared across tissues and cell types. The aim is to identify identical motifs on the one hand and correlated motifs on the other. In addition, the aim is to identify motif-specific genes.
 
 > **Caution**: If you are working via an ssh connection, make sure you start this script in a screen as it may require some time to complete.
+
+#### output
+
+##### CSVs
+
+##### Bar Plots
