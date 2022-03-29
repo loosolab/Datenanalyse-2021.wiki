@@ -1,6 +1,4 @@
-# About WP5
-
-## Goal: De Novo Motifs
+# Goal: De Novo Motifs
 ATAC-seq can be used to detect the genome-wide accessibility of chromatin. In the open chromatin regions, footprints can be identified as small areas of lower read coverage that can be caused by transcription factors bound at these sites. However, not all footprints can be traced to known transcription factor motifs, suggesting the existence of unidentified motifs. To discover de novo motifs, the motif discovery pipeline can be used. 
 WP5 offers the possibility to run this pipeline for single cell data in a fully automated way, including the creation of the configuration files.  Furthermore, the work package contains some scripts to analyse the newly discovered motifs and to provide first insights into their possible biological significance.
 
