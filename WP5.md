@@ -40,7 +40,7 @@ In this script the parameters are directly passed to the script and have no asso
  |--jitter | - | no | If this flag is set, an additional dot-plot with jitter activated wil be produced. | | 
 
 # Overview of the workflow
-![workflow_transparent](https://user-images.githubusercontent.com/93283707/160601390-f87fd197-4ceb-4c92-a0d9-eaad2b47d075.png)
+![workflow_non_transparent](https://user-images.githubusercontent.com/93283707/160601544-4e286ac3-ebea-4a56-862c-6f2ba0276e91.png)
 
 This work package consists of several scripts that can be executed individually or as a cascading pipeline.
 
