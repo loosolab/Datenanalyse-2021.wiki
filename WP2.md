@@ -332,9 +332,9 @@ Activate the [UROPA](https://github.com/loosolab/UROPA#conda-package-manager) co
 #!/bin/bash
 for FILE in npeaks/* ;
 do
-  uropa -g >path to your .gtf file< -b "$FILE" -o /annot
+  uropa -g >path to your .gtf file< -b "$FILE" -o annot/
 done
-cd /annot
+cd annot/
 rm *json *allhits* *finalhits.txt
 gawk -F "\t" -i inplace '{print $1"\t"$2"\t"$3"\t"$22}' *finalhits.bed
 ```
@@ -380,7 +380,7 @@ For each cluster a .txt file is created which shows a more detailed insight of t
 
 The overall score is calculated like this:
 ```python
-score = round(sum(ranks) * ub_score * count / gene_count
+score = round(sum(ranks) * ub_score * count / gene_count)
 ``` 
 ub_score represents the mean of all UIs of matched genes, count and gene_count are equivalent to the second and third column and
 ranks is a list of the top 5 peak values of matched genes.
